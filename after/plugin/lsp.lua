@@ -160,7 +160,7 @@ vim.lsp.config('shader-language-server', {
 })
 vim.lsp.enable('shader-language-server')
 
--- TODO 11/04/26 HSU: Move out of this file.
+-- TODO 11/04/26 HSU: Move out of this file and into an odin file. Have separate files for large language-specific configs.
 vim.api.nvim_create_autocmd('FileType', {
     group = vim.api.nvim_create_augroup('make', { clear = true }),
     callback = function(opts)

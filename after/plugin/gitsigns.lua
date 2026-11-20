@@ -77,7 +77,7 @@ require('gitsigns').setup({
         map('n', '<leader>vph', gitsigns.preview_hunk)
         map('n', '<leader>vpi', gitsigns.preview_hunk_inline)
         map('n', '<leader>vbb', function() gitsigns.blame_line{ full = true } end)
-        map('n', '<leader>vta', gitsigns.toggle_current_line_blame)
+        map('n', '<leader>vtb', gitsigns.toggle_current_line_blame)
         map('n', '<leader>vdd', gitsigns.diffthis)
         map('n', '<leader>vdD', function() gitsigns.diffthis('~') end)
 

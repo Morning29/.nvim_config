@@ -4,75 +4,65 @@ local stay_in_place = function(cmd_str)
     return 'mz' .. cmd_str .. '`z'
 end
 
-do
-    -------------
-    -- General --
-    -------------
+-- IJKL
+vim.keymap.set('', 'i', 'k', { noremap = true, silent = true })
+vim.keymap.set('', 'j', 'h', { noremap = true, silent = true })
+vim.keymap.set('', 'k', 'j', { noremap = true, silent = true })
+vim.keymap.set('', 'h', 'i', { noremap = true, silent = true })
 
-    -- IJKL
-    vim.keymap.set('', 'i', 'k', { noremap = true, silent = true })
-    vim.keymap.set('', 'j', 'h', { noremap = true, silent = true })
-    vim.keymap.set('', 'k', 'j', { noremap = true, silent = true })
-    vim.keymap.set('', 'h', 'i', { noremap = true, silent = true })
+-- <C-h> != backspace
+vim.keymap.set({ 'n', 'i', 'v' }, '<C-h>', '<nop>')
 
-    -- <C-h> != backspace
-    vim.keymap.set({ 'n', 'i', 'v' }, '<C-h>', '<nop>')
+-- Escape from terminal mode
+vim.keymap.set('t', '<esc>', '<C-\\><C-n>', { noremap = true, silent = true })
 
-    -- Escape from terminal mode
-    vim.keymap.set('t', '<esc>', '<C-\\><C-n>', { noremap = true, silent = true })
+-- Clear search
+vim.keymap.set('i', '<esc>', '<cmd>noh<cr><esc>', { noremap = true, silent = true })
+vim.keymap.set('n', '<esc>', '<cmd>noh<cr><esc>', { noremap = true, silent = true })
 
-    -- Clear search
-    vim.keymap.set('i', '<esc>', '<cmd>noh<cr><esc>', { noremap = true, silent = true })
-    vim.keymap.set('n', '<esc>', '<cmd>noh<cr><esc>', { noremap = true, silent = true })
+-- Put the good jump to mark on the easy-to-reach key and the useless one on the carpal-tunnel-syndrome-ass key
+vim.keymap.set({ 'n', 'v' }, "'", '`', { noremap = true, silent = true })
+vim.keymap.set({ 'n', 'v' }, '`', "'", { noremap = true, silent = true })
 
-    -- Put the good jump to mark on the easy-to-reach key and the useless one on the carpal-tunnel-syndrome-ass key
-    vim.keymap.set({ 'n', 'v' }, "'", '`', { noremap = true, silent = true })
-    vim.keymap.set({ 'n', 'v' }, '`', "'", { noremap = true, silent = true })
+-- Use <C-t> for jump list instead of tag stack
+vim.keymap.set('n', '<C-n>', '<C-i>', { noremap = true, silent = true })
+vim.keymap.set('n', '<C-t>', '<C-o>', { noremap = true, silent = true })
 
-    -- Use <C-t> for jump list instead of tag stack
-    vim.keymap.set('n', '<C-n>', '<C-i>', { noremap = true, silent = true })
-    vim.keymap.set('n', '<C-t>', '<C-o>', { noremap = true, silent = true })
+-- Jump to tags without going through the prompt
+vim.keymap.set('n', '<C-]>', 'g<C-]>', { noremap = true, silent = true })
 
-    -- Jump to tags without going through the prompt
-    vim.keymap.set('n', '<C-]>', 'g<C-]>', { noremap = true, silent = true })
+-- Jump to previous buffer
+vim.keymap.set('n', '<leader><C-t>', ':b#<cr>', { noremap = true, silent = true })
 
-    -- Jump to previous buffer
-    vim.keymap.set('n', '<leader><C-t>', ':b#<cr>', { noremap = true, silent = true })
+-- tpope plugins use 'h' in place of 'i':
+-- https://github.com/tpope/vim-fugitive/issues/1425#issuecomment-995106715
+vim.g.nremap = { i = 'h' }
+vim.g.xremap = { i = 'h' }
+vim.g.oremap = { i = 'h' }
 
-    -- tpope plugins use 'h' in place of 'i':
-    -- https://github.com/tpope/vim-fugitive/issues/1425#issuecomment-995106715
-    vim.g.nremap = { i = 'h' }
-    vim.g.xremap = { i = 'h' }
-    vim.g.oremap = { i = 'h' }
+-- Move to window using <C-[ijkl]>
+vim.keymap.set('n', '<C-J>', '<C-W>h', { noremap = true, silent = true })
+vim.keymap.set('n', '<C-L>', '<C-W>l', { noremap = true, silent = true })
+-- NOTE: Configure terminal to send <F14> on ctrl+i...
+vim.keymap.set('n', '<F14>', '<C-W>k', { noremap = true, silent = true })
+vim.keymap.set('n', '<C-K>', '<C-W>j', { noremap = true, silent = true })
 
-    -- Move to window using <C-[ijkl]>
-    vim.keymap.set('n', '<C-J>', '<C-W>h', { noremap = true, silent = true })
-    vim.keymap.set('n', '<C-L>', '<C-W>l', { noremap = true, silent = true })
-    -- NOTE: Configure terminal to send <F14> on ctrl+i...
-    vim.keymap.set('n', '<F14>', '<C-W>k', { noremap = true, silent = true })
-    vim.keymap.set('n', '<C-K>', '<C-W>j', { noremap = true, silent = true })
+-- Stay in place when using J
+vim.keymap.set('n', 'J', stay_in_place('J'), { noremap = true, silent = true })
 
-    -- Stay in place when using J
-    vim.keymap.set('n', 'J', stay_in_place('J'), { noremap = true, silent = true })
+-- Equalize window sizes
+vim.keymap.set('n', '<leader>0', '<C-w>=', {})
 
-    -- Equalize window sizes
-    vim.keymap.set('n', '<leader>0', '<C-w>=', {})
+-- Quick fix
+vim.keymap.set('n', '<F3>', '<cmd>cwindow<cr><cmd>crewind<cr>')
+vim.keymap.set('n', '<F4>', '<cmd>cwindow<cr><cmd>cnext<cr>')
 
-    -- Quick fix
-    vim.keymap.set('n', '<F3>', '<cmd>cwindow<cr><cmd>crewind<cr>')
-    vim.keymap.set('n', '<F4>', '<cmd>cwindow<cr><cmd>cnext<cr>')
+-- Search/replace word under cursor
+vim.keymap.set('n', '<leader>s',
+    [[:%s/\V\<<C-r>=escape(expand("<cword>"),"\\")<CR>\>/<C-r>=escape(expand("<cword>"),"\/&")<CR>/gI<Left><Left><Left>]]
+)
 
-    -- Search/replace word under cursor
-    vim.keymap.set('n', '<leader>s',
-        [[:%s/\V\<<C-r>=escape(expand("<cword>"),"\\")<CR>\>/<C-r>=escape(expand("<cword>"),"\/&")<CR>/gI<Left><Left><Left>]]
-    )
-
-    -- TODO 20/11/26 HSU: Just use gwgc... Delete this comment one I've gotten used to that.
-    -- Format comment under cursor
-    -- vim.keymap.set('n', '<leader>gw', 'gwgc', { remap = true, silent = true })
-
-    vim.keymap.set({ 'n', 'x' }, '<leader>a', '<Plug>(EasyAlign)')
-end
+vim.keymap.set({ 'n', 'x' }, '<leader>a', '<Plug>(EasyAlign)')
 
 do
     -----------------
@@ -176,7 +166,6 @@ do
     -- Convert cases --
     -------------------
 
-    -- PascalCase/camelCase to snake_case:
     -- IWishThisPascalCaseWasSnakeCase      -> i_wish_this_pascal_case_was_snake_case
     -- alsoIWishThisCamelCaseWasSnakeCase   -> also_i_wish_this_camel_case_was_snake_case
     -- ItALSOWorksWITHFullyCAPITALIZEDParts -> it_also_works_with_fully_capitalized_parts
@@ -184,12 +173,12 @@ do
     vim.keymap.set('v', '<leader>cts', stay_in_place(pascal_to_snake .. '<CR>'))
     vim.keymap.set('n', '<leader>cts', stay_in_place('viw' .. pascal_to_snake .. '<CR>'))
 
-    -- snake_case to Ada_Case
+    -- snake_case -> Ada_Case
     local snake_to_ada = [[:s/\v%V<\l\ze|%V_\l/\=toupper(submatch(0))/g]]
     vim.keymap.set('v', '<leader>cta', stay_in_place(snake_to_ada .. '<CR>'))
     vim.keymap.set('n', '<leader>cta', stay_in_place('viw' .. snake_to_ada .. '<CR>'))
 
-    -- snake_case to PascalCase
+    -- snake_case -> PascalCase
     local snake_to_pascal = [[:s/\v%V<\l\ze|%V_\l/\=trim(toupper(submatch(0)), "_")/g]]
     vim.keymap.set('v', '<leader>ctp', stay_in_place(snake_to_pascal .. '<CR>'))
     vim.keymap.set('n', '<leader>ctp', stay_in_place('viw' .. snake_to_pascal .. '<CR>'))
@@ -214,8 +203,6 @@ do
 
     vim.keymap.set('n', '<leader>muu', build_cmd .. [[ ui -time]] .. [[<CR>]])
     vim.keymap.set('n', '<leader>muo', build_cmd .. [[ ui -time -release]] .. [[<CR>]])
-    -- vim.keymap.set("n", "<leader>muu", build_cmd .. [[ debug]] .. [[<CR>]])
-    -- vim.keymap.set("n", "<leader>muo", build_cmd .. [[ release]] .. [[<CR>]])
 end
 
 do
@@ -226,6 +213,7 @@ do
     local hl_yank_ms = 500
     vim.api.nvim_create_autocmd('TextYankPost', {
         group = vim.api.nvim_create_augroup('highlight_on_yank', { clear = true }),
+        --- @param _ vim.api.keyset.create_autocmd.callback_args
         callback = function(_)
             vim.hl.hl_op({ higroup = 'Visual', timeout = 500 })
         end,

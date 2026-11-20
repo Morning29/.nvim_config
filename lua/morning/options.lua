@@ -1,9 +1,6 @@
-vim.g.clipboard = nil
 vim.cmd('colorscheme simplerdarcula')
 
--------------
--- vim.opt --
--------------
+vim.g.clipboard       = nil
 
 vim.opt.rnu           = true
 vim.opt.nu            = true
@@ -43,17 +40,19 @@ vim.opt.pumwidth      = 60
 vim.opt.textwidth     = 120
 
 -- NOTE 18/11/26 HSU: Comments wrap (gw etc.) at `textwidth`, regardless of filetype.
--- TODO 18/11/26 HSU: Make this filetype dependent?.
+-- TODO 18/11/26 HSU: Make this filetype dependent?
 vim.api.nvim_create_autocmd('FileType', {
     group = vim.api.nvim_create_augroup('morning_ft_opts_group', { clear = true }),
     pattern = '*',
-    callback = function(args)
+    --- @param _ vim.api.keyset.create_autocmd.callback_args
+    callback = function(_)
         vim.opt_local.textwidth = 120
         vim.opt_local.formatoptions:append('c')
         vim.opt_local.formatoptions:remove('t') -- Keeps regular code from wrapping
     end,
 })
 
+-- NOTE 20/11/26 HSU: Wezterm tab title
 vim.api.nvim_create_autocmd('BufEnter', {
     group = vim.api.nvim_create_augroup('morning_buf_opts_group', { clear = true }),
     callback = vim.schedule_wrap(function()
@@ -72,7 +71,6 @@ vim.api.nvim_create_autocmd('BufEnter', {
     end),
 })
 
--- Default: "ltToOCF"
 vim.opt.shortmess      = vim.opt.shortmess + {
     a = true, -- l+m+r+w ("1 lines, 2 bytes" -> "1L, 2B", "[Modified]" -> "[+]", "[readonly]" -> "[RO]", "written" -> "[w]", "appended" -> "[a]")
     W = true, -- don't give "written" or "[w]" when writing a file
@@ -81,7 +79,6 @@ vim.opt.shortmess      = vim.opt.shortmess + {
     C = true, -- don't give messages while scanning for ins-completion items, for instance "scanning tags"
     t = true, -- truncate file message at the start if it is too long to fit on the command-line, "<" will appear in the left most column; ignored in Ex mode
 }
--- Default: "tcqj"
 vim.opt.formatoptions  = vim.opt.formatoptions + {
     j = true,  -- Attempt to remove comment char(s) when joining comment lines with 'J'
     c = true,  -- Autowrap comments when reaching 'textwidth'
@@ -118,14 +115,13 @@ vim.opt.fillchars      = {
     eob = ' ',
 }
 
--- TODO 03/11/26 HSU: I remember adding these, but I don't remember why.
--- vim.opt.path:append(",**/include")
--- vim.opt.isfname:remove("#'")
-
 do
     --------------
     -- Platform --
     --------------
+
+    -- TODO 20/11/26 HSU: The 'wsl' block would probably want to falltrough into the 'unix' block. Although, when that
+    -- becomes relevant I've ditched Windows, and I never have to worry about wsl ever again anyway.
 
     -- NOTE 18/11/26 HSU: vim.fn.has() returns a number, and 0 is true in Lua...
     if vim.fn.has('win32') == 1 then
@@ -141,15 +137,13 @@ do
         }
     elseif vim.fn.has('unix') == 1 then
         -- 'unix' is also true for WSL, so remember to check for 'wsl' before it.
-        -- TODO 20/11/26 HSU: The 'wsl' block would probably want to falltrough into this block. Although, when that
-        -- becomes relevant I've ditched Windows, and I never have to worry about wsl ever again anyway.
     end
 end
 
 do
-    --------------------------------------------------------------------------------------------------------------------
-    -- nvim 0.13 -------------------------------------------------------------------------------------------------------
-    --------------------------------------------------------------------------------------------------------------------
+    ---------------
+    -- nvim 0.13 --
+    ---------------
 
     -- NOTE 20/11/26 HSU: Any version greater than 0.13 also `vim.fn.has` 0.13.
     local nvim_013_or_greater = vim.fn.has('nvim-0.13') == 1
@@ -161,19 +155,10 @@ do
                 ---@type 'cmd'|'msg' Default message target, either in the cmdline or in a separate ephemeral message window.
                 ---@type string|table<string, 'cmd'|'msg'|'pager'> Default message target or table mapping |ui-messages| kinds and triggers to a target.
                 targets = 'cmd',
-                cmd = {
-                    height = 0.5, -- Maximum height while expanded for messages beyond 'cmdheight'.
-                },
-                dialog = {
-                    height = 0.5,
-                },
-                msg = {
-                    height = 0.5,
-                    timeout = 4000, -- Time a message is visible in the message window.
-                },
-                pager = {
-                    height = 1,
-                },
+                cmd     = { height = 0.5 }, -- Maximum height while expanded for messages beyond 'cmdheight'.
+                dialog  = { height = 0.5 },
+                pager   = { height = 1 },
+                msg     = { height = 0.5, timeout = 4000 },
             },
         })
     end
@@ -187,21 +172,13 @@ do
                 ---@type 'cmd'|'msg' Default message target, either in the cmdline or in a separate ephemeral message window.
                 ---@type string|table<string, 'cmd'|'msg'|'pager'> Default message target or table mapping |ui-messages| kinds and triggers to a target.
                 targets = 'cmd',
-                cmd = { -- Options related to messages in the cmdline window.
-                },
-                dialog = {
-                    height = 0.5, -- Maximum height.
-                },
-                msg = {
-                    height = 0.5, -- Maximum height.
-                },
-                pager = {
-                    height = 0.999, -- Maximum height.
-                },
+                cmd     = {},
+                dialog  = { height = 0.5 },
+                msg     = { height = 0.5 },
+                pager   = { height = 0.999 },
             },
         })
 
-        -- default "hit-enter,history:500,progress:c"
         vim.opt.messagesopt = vim.opt.messagesopt + {
             'hit-enter',
             'history:2000',
@@ -215,28 +192,9 @@ end
 
 
 do
-    --------------------------------------------------------------------------------------------------------------------
-    -- Statusline ------------------------------------------------------------------------------------------------------
-    --------------------------------------------------------------------------------------------------------------------
-
-    -- NOTE 20/11/26 HSU: Neovim default:
-    -- [[\~
-    --    %<%f %h%w%m%r %{% \~
-    --        v:lua.require('vim._core.util').term_exitcode() \~
-    --    %}%=%{% \~
-    --        luaeval('(package.loaded[''vim.ui''] and vim.api.nvim_get_current_win() == tonumber(vim.g.actual_curwin or -1) and vim.ui.progress_status()) or '''' ')\~
-    --    %}%{% \~
-    --        &showcmdloc == 'statusline' ? '%-10.S ' : '' \~
-    --    %}%{% \~
-    --        exists('b:keymap_name') ? '<'..b:keymap_name..'> ' : '' \~
-    --    %}%{% \~
-    --        &busy > 0 ? '◐ ' : '' \~
-    --    %}%{% \~
-    --        luaeval('(package.loaded[''vim.diagnostic''] and next(vim.diagnostic.count()) and vim.diagnostic.status() .. '' '') or '''' ') \~
-    --    %}%{% \~
-    --        &ruler ? ( &rulerformat == '' ? '%-14.(%l,%c%V%) %P' : &rulerformat ) : '' \~
-    --    %} \~
-    -- ]]
+    ----------------
+    -- Statusline --
+    ----------------
 
     local custom_statusline =
         [[%{% v:lua.require('morning.util').status_line_mode() %}]] ..
@@ -261,44 +219,9 @@ do
     --------------------
 
     local status = {}
-    -- if false then
-    --     local hl_map = {
-    --         [vim.diagnostic.severity.ERROR] = 'DiagnosticSignError',
-    --         [vim.diagnostic.severity.WARN]  = 'DiagnosticSignWarn',
-    --         [vim.diagnostic.severity.INFO]  = 'DiagnosticSignInfo',
-    --         [vim.diagnostic.severity.HINT]  = 'DiagnosticSignHint',
-    --     }
-    --     local signs = {
-    --         [vim.diagnostic.severity.ERROR] = 'E',
-    --         [vim.diagnostic.severity.WARN]  = 'W',
-    --         [vim.diagnostic.severity.INFO]  = 'I',
-    --         [vim.diagnostic.severity.HINT]  = 'H',
-    --     }
-    --
-    --     status = {
-    --         --- @param counts table<vim.diagnostic.Severity,integer>
-    --         --- @return string
-    --         format = function(counts)
-    --             if next(counts) == nil then
-    --                 return ""
-    --             end
-    --             local items = {}
-    --             for level, _ in ipairs(vim.diagnostic.severity) do
-    --                 local count = counts[level] or 0
-    --                 if count > 0 then
-    --                     -- table.insert(items, ("%%#%s#%s%%##:%s"):format(hl_map[level], signs[level], count))
-    --                     table.insert(items, ("%%#%s#%s%%##%s"):format(hl_map[level], signs[level], count))
-    --                 end
-    --             end
-    --             return table.concat(items, " ")
-    --         end
-    --     }
-    -- end
-
     vim.diagnostic.config({
         update_in_insert = false,
         jump = {
-            -- float = true,
             on_jump = function(_, bufnr)
                 vim.diagnostic.open_float({
                     bufnr = bufnr,

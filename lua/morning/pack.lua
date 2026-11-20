@@ -36,7 +36,7 @@ vim.api.nvim_create_autocmd('PackChanged', {
 -- NOTE 20/11/26 HSU: Plugins are stored at 'nvim_data/site/pack/core/opt'.
 local gh = function(repo) return 'https://github.com/' .. repo end
 vim.pack.add({
-    -- NOTE 19/11/26 HSU: vim.pack has no `depends`. Order of this list is the load order.
+    -- NOTE 19/11/26 HSU: Order of this list is the load order.
     gh'nvim-treesitter/nvim-treesitter',
     gh'nvim-lua/plenary.nvim',
     gh'nvim-telescope/telescope.nvim',                        -- plenary.nvim
@@ -64,7 +64,7 @@ vim.pack.add({
     gh'williamboman/mason-lspconfig.nvim', -- mason.nvim, nvim-lspconfig
     --
     gh'DrKJeff16/wezterm-types',
-    gh'folke/lazydev.nvim',
+    gh'folke/lazydev.nvim', -- wezterm-types
     --
     gh'folke/flash.nvim',
     gh'folke/todo-comments.nvim',

@@ -6,18 +6,19 @@ require('luasnip.loaders.from_vscode').lazy_load()
 
 cmp.setup({
     view = {
-        entries = 'custom', -- can be "custom", "wildmenu" or "native"
+        entries = 'custom', -- "custom", "wildmenu" or "native"
     },
     sources = {
         {
             name = 'nvim_lsp',
-            -- entry_filter = function(entry, ctx)
-            -- local kind = require('cmp.types').lsp.CompletionItemKind[entry:get_kind()] ~= 'Keyword'
-            -- return kind ~= 'Text'
-            -- return require('cmp.types').lsp.CompletionItemKind[entry:get_kind()] ~= 'Keyword'
-            -- end
+            ---@param entry cmp.Entry
+            ---@param _ cmp.Context
+            ---@return boolean
+            entry_filter = function(entry, _)
+                local kind = require('cmp.types').lsp.CompletionItemKind[entry:get_kind()]
+                return kind ~= 'Text'
+            end,
         },
-        -- { name = 'nvim_lua' },
         { name = 'luasnip', option = { show_autosnippets = true } },
         { name = 'path' },
         {
@@ -75,7 +76,7 @@ cmp.setup({
         filtering_context_budget = 3,
         confirm_resolve_timeout  = 80,
         async_budget             = 1,
-        max_view_entries         = 50, -- 200,
+        max_view_entries         = 100,
     },
     ---
     formatting = {
@@ -86,46 +87,16 @@ cmp.setup({
                 item.menu = ''
             end
             item.menu = (({
-                lazydev = '[lzy]',
+                lazydev  = '[lzy]',
                 nvim_lsp = '[lsp]',
-                path = '[pth]',
-                luasnip = '[snp]',
-                spell = '[spl]',
+                path     = '[pth]',
+                luasnip  = '[snp]',
+                spell    = '[spl]',
             })[entry.source.name] or '[?]  ')
-
-            -- item.kind = (({
-            --     Interface     = 'interface',
-            --     Module        = 'module',
-            --     Property      = 'property',
-            --     Unit          = 'unit',
-            --     Value         = 'value',
-            --     Enum          = 'enum',
-            --     Field         = 'field',
-            --     Event         = 'event',
-            --     File          = 'file',
-            --     Reference     = 'reference',
-            --     Folder        = 'folder',
-            --     EnumMember    = 'enummember',
-            --     Color         = 'color',
-            --     Operator      = 'operator',
-            --     TypeParameter = 'typeparam',
-            --     Snippet       = 'snip',
-            --     Constant      = 'constant',
-            --     Struct        = 'struct',
-            --     Keyword       = 'keyword',
-            --     Text          = 'text',
-            --     Method        = 'method',
-            --     Function      = 'function',
-            --     Constructor   = 'constructor',
-            --     Variable      = 'variable',
-            --     Class         = 'class',
-            -- })[item.kind] or item.kind .. '?')
-
             local max_abbr_len = 65
             if string.len(item.abbr) >= max_abbr_len then
                 item.abbr = string.sub(item.abbr, 1, max_abbr_len - 1) .. '…'
             end
-            -- TODO 20/11/26 HSU: Maybe get rid of [lsp] entries that have item.kind = "Text"?
 
             return item
         end,
@@ -140,7 +111,6 @@ cmp.setup({
     ---
     mapping = {
         ['<Down>'] = cmp.mapping(function(fallback)
-            -- This little snippet will confirm with tab, and if no entry is selected, will confirm the first item
             if cmp.visible() then
                 cmp.select_next_item({ behavior = cmp.SelectBehavior.Select })
             else
@@ -170,37 +140,27 @@ cmp.setup({
             end,
             s = cmp.mapping.confirm({ select = true }),
         }),
-        ['<Tab>'] = cmp.mapping({
-            i = function(fallback)
-                if luasnip.locally_jumpable(1) then
-                    luasnip.jump(1)
-                elseif cmp.visible() then
-                    local entry = cmp.get_selected_entry()
-                    if not entry then
-                        cmp.select_next_item({ behavior = cmp.SelectBehavior.Select })
-                    end
-                    cmp.confirm()
-                else
-                    fallback()
+        ['<Tab>'] = cmp.mapping(function(fallback)
+            if luasnip.locally_jumpable(1) then
+                luasnip.jump(1)
+            elseif cmp.visible() then
+                local entry = cmp.get_selected_entry()
+                if not entry then
+                    cmp.select_next_item({ behavior = cmp.SelectBehavior.Select })
                 end
-            end,
-            -- i = function(fallback)
-            --     if cmp.visible() and cmp.get_active_entry() then
-            --         cmp.confirm({ behavior = cmp.ConfirmBehavior.Replace, select = false })
-            --     else
-            --         fallback()
-            --     end
-            -- end,
-            s = cmp.mapping.confirm({ select = true }),
-        }),
+                cmp.confirm()
+            else
+                fallback()
+            end
+        end, { 'i', 's' }),
     },
 })
 
+-- s = cmp.mapping.confirm({ select = true }),
 cmp.setup.cmdline(':', {
     preselect = cmp.PreselectMode.None,
     mapping = {
         ['<Tab>'] = cmp.mapping(function(fallback)
-            -- This little snippet will confirm with tab, and if no entry is selected, will confirm the first item
             if cmp.visible() then
                 cmp.select_next_item({ behavior = cmp.SelectBehavior.Insert })
             else

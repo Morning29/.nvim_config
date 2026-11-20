@@ -24,26 +24,26 @@ M.status_line_mode = function()
     end
     local vb, sb = '', ''
     local modes = {
-        ['n']  = ' n', -- 'NORMAL',
-        ['no'] = 'no', -- 'NORMAL (OPERATOR PENDING)',
-        ['v']  = ' v', -- 'VISUAL',
-        [vb]   = '^V', -- "VISUAL BLOCK",
-        ['V']  = ' V', -- 'VISUAL LINE',
-        ['s']  = ' s', -- 'SELECT',
-        [sb]   = '^S', -- "SELECT BLOCK",
-        ['S']  = ' S', -- 'SELECT LINE',
-        ['i']  = ' i', -- 'INSERT',
-        ['ic'] = 'ic', -- 'INSERT (COMPLETION)',
-        ['R']  = ' R', -- 'REPLACE',
-        ['Rv'] = 'Rv', -- 'VISUAL REPLACE',
-        ['c']  = ' c', -- 'COMMAND',
-        ['cv'] = 'cv', -- 'VIM EX',
-        ['ce'] = 'ce', -- 'EX',
-        ['r']  = ' r', -- 'PROMPT',
-        ['rm'] = 'rm', -- 'MORE',
-        ['r?'] = 'r?', -- 'CONFIRM',
-        ['!']  = ' !', -- 'SHELL',
-        ['t']  = ' t', -- 'TERMINAL',
+        ['n']  = ' n', -- normal
+        ['no'] = 'no', -- normal (operator pending)
+        ['v']  = ' v', -- visual
+        [vb]   = '^V', -- visual block
+        ['V']  = ' V', -- visual line
+        ['s']  = ' s', -- select
+        [sb]   = '^S', -- select block
+        ['S']  = ' S', -- select line
+        ['i']  = ' i', -- insert
+        ['ic'] = 'ic', -- insert (completion)
+        ['R']  = ' R', -- replace
+        ['Rv'] = 'Rv', -- visual replace
+        ['c']  = ' c', -- command
+        ['cv'] = 'cv', -- vim ex
+        ['ce'] = 'ce', -- ex
+        ['r']  = ' r', -- prompt
+        ['rm'] = 'rm', -- more
+        ['r?'] = 'r?', -- confirm
+        ['!']  = ' !', -- shell
+        ['t']  = ' t', -- terminal
     }
     local current_mode = vim.api.nvim_get_mode().mode
     current_mode = modes[current_mode] or current_mode
@@ -54,3 +54,4 @@ M.status_line_mode = function()
 end
 
 return M
+
