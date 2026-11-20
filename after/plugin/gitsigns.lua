@@ -12,7 +12,7 @@ require('gitsigns').setup({
     linehl                       = false, -- Toggle with `:Gitsigns toggle_linehl`
     word_diff                    = false, -- Toggle with `:Gitsigns toggle_word_diff`
     watch_gitdir                 = {
-        follow_files = true
+        follow_files = true,
     },
     auto_attach                  = true,
     attach_to_untracked          = false,
@@ -38,10 +38,10 @@ require('gitsigns').setup({
         style = 'minimal',
         relative = 'cursor',
         row = 0,
-        col = 1
+        col = 1,
     },
     on_attach                    = function(bufnr)
-        if vim.bo.filetype == "oil" then
+        if vim.bo.filetype == 'oil' then
             return false
         end
 
@@ -53,9 +53,7 @@ require('gitsigns').setup({
             vim.keymap.set(mode, l, r, opts)
         end
 
-        -- Navigation
         map('n', ']c', function()
-            -- map('n', '<leader>vnn', function()
             if vim.wo.diff then
                 vim.cmd.normal({ ']c', bang = true })
             else
@@ -64,7 +62,6 @@ require('gitsigns').setup({
         end)
 
         map('n', '[c', function()
-            -- map('n', '<leader>vnN', function()
             if vim.wo.diff then
                 vim.cmd.normal({ '[c', bang = true })
             else
@@ -72,20 +69,19 @@ require('gitsigns').setup({
             end
         end)
 
-        -- Actions
         map('n', '<leader>vrh', gitsigns.reset_hunk)
-        map('v', '<leader>vrh', function() gitsigns.reset_hunk { vim.fn.line('.'), vim.fn.line('v') } end)
+        map('v', '<leader>vrh', function() gitsigns.reset_hunk{ vim.fn.line('.'), vim.fn.line('v') } end)
         map('n', '<leader>vrb', gitsigns.reset_buffer)
         map('n', '<leader>vss', gitsigns.stage_buffer)
-        map('n', '<leader>vsu', gitsigns.undo_stage_hunk)
+        map('n', '<leader>vsh', gitsigns.stage_hunk)
         map('n', '<leader>vph', gitsigns.preview_hunk)
-        map('n', '<leader>vbb', function() gitsigns.blame_line { full = true } end)
+        map('n', '<leader>vpi', gitsigns.preview_hunk_inline)
+        map('n', '<leader>vbb', function() gitsigns.blame_line{ full = true } end)
         map('n', '<leader>vta', gitsigns.toggle_current_line_blame)
-        map('n', '<leader>vtd', gitsigns.toggle_deleted)
         map('n', '<leader>vdd', gitsigns.diffthis)
         map('n', '<leader>vdD', function() gitsigns.diffthis('~') end)
 
-        -- Text object
+        -- Git hunk text object
         map({ 'o', 'x' }, 'hgh', ':<C-U>Gitsigns select_hunk<CR>')
-    end
+    end,
 })

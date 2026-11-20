@@ -1,4 +1,4 @@
-require('flash').setup {
+require('flash').setup{
     -- labels = "asdfghjklqwertyuiopzxcvbnm",
     -- search = {
     --     multi_window = true,
@@ -144,10 +144,10 @@ require('flash').setup {
     -- },
     prompt = {
         -- enabled = true,
-        prefix = { { "> ", "FlashPromptIcon" } },
+        prefix = { { '> ', 'FlashPromptIcon' } },
         -- prefix = { { "[FLASH] ", "Title" } },
         win_config = {
-            relative = "editor",
+            relative = 'editor',
             width = 70, -- when <=1 it's a percentage of the editor width
             height = 1,
             row = -1,   -- when negative it's an offset from the bottom
@@ -169,28 +169,28 @@ require('flash').setup {
     -- options for remote operator pending mode
 }
 
-vim.keymap.set({ 'n', 'x' }, ',', function() require("flash").jump() end)
-vim.keymap.set('o', ',', function() require("flash").remote() end)
+vim.keymap.set({ 'n', 'x' }, ',', function() require('flash').jump() end)
+vim.keymap.set('o', ',', function() require('flash').remote() end)
 
-vim.keymap.set({ "n", "x", "o" }, "<F5>", function()
-    require("flash").treesitter({
+vim.keymap.set({ 'n', 'x', 'o' }, '<F5>', function()
+    require('flash').treesitter({
         actions = {
-            ["]"] = "next",
-            ["<F5>"] = "next",
-            ["["] = "prev"
-        }
+            [']'] = 'next',
+            ['<F5>'] = 'next',
+            ['['] = 'prev',
+        },
     })
-end, { desc = "Treesitter incremental selection" })
+end, { desc = 'Treesitter incremental selection' })
 
 
 vim.keymap.set('n', '<leader>,s', function()
-    require("flash").jump({
-        pattern = vim.fn.expand("<cword>"),
+    require('flash').jump({
+        pattern = vim.fn.expand('<cword>'),
     })
 end)
 
 vim.keymap.set('n', '<leader>,d', function()
-    require("flash").jump({
+    require('flash').jump({
         ---@param win number
         matcher = function(win)
             ---@param diag vim.Diagnostic

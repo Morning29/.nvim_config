@@ -6,48 +6,51 @@ require('telescope').setup({
             vertical = {
                 height = 0.9,
                 preview_cutoff = 40,
-                prompt_position = "bottom",
-                width = 0.8
+                prompt_position = 'bottom',
+                width = 0.8,
             },
             horizontal = {
                 height = 0.9,
                 preview_cutoff = 190,
-                prompt_position = "bottom",
-                width = 0.8
+                prompt_position = 'bottom',
+                width = 0.8,
             },
         },
         dynamic_preview_title = true,
         results_title = false,
         preview_title = false,
-        borderchars = { " ", " ", " ", " ", " ", " ", " ", " " }, -- { "─", "│", "─", "│", "╭", "╮", "╯", "╰" },
+        borderchars = { ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ' },
         selection_caret = '  ',
         file_ignore_patterns = {
-            "[\\/]nvidia_samples[\\/]", -- TODO 12/05/26 HSU: Somehow make these local to the relevant projects.
-            "^%.git[\\/]",
-            "[\\/]%.git[\\/]",
-            "^%.vs[\\/]",
-            "[\\/]%.vs[\\/]",
-            "%.bin$",
-            "%.dds$",
-            "%.exe$",
-            "%.ggb$",
-            "%.glb$",
-            "%.gltf$",
-            "%.lib$",
-            "%.dll$",
-            "%.exp$",
-            "%.log$",
-            "%.mtl$",
-            "%.obj$",
-            "%.pdb$",
-            "%.png$",
-            "%.rad$",
-            "%.rdi$",
-            "%.spv$",
-            "%.spv%-asm$",
-            "%.tracy$",
-            "%.ttf$",
-            "%.zip$",
+            '[\\/]nvidia_samples[\\/]', -- TODO 12/05/26 HSU: Somehow make these local to the relevant projects.
+            '^%.git[\\/]',
+            '[\\/]%.git[\\/]',
+            '^%.vs[\\/]',
+            '[\\/]%.vs[\\/]',
+            '%.bin$',
+            '%.dds$',
+            '%.exe$',
+            '%.ggb$',
+            '%.glb$',
+            '%.gltf$',
+            '%.lib$',
+            '%.dll$',
+            '%.exp$',
+            '%.log$',
+            '%.mtl$',
+            '%.obj$',
+            '%.pdb$',
+            '%.png$',
+            '%.jpg$',
+            '%.bmp$',
+            '%.rad$',
+            '%.rdi$',
+            '%.spv$',
+            '%.spv%-asm$',
+            '%.tracy$',
+            '%.ttf$',
+            '%.zip$',
+            '%.7z$',
         },
     },
     pickers = {
@@ -57,13 +60,17 @@ require('telescope').setup({
         },
         diagnostics = {
         },
-    }
+    },
 })
 
-do -- Keymaps
+do
+    -----------------------
+    -- Telescope Keymaps --
+    -----------------------
+
     local builtin = require('telescope.builtin')
 
-    --- Treat selecting a diagnostic as a vim.diagnostic.jump, which will execute on_jump etc.
+    --- NOTE 20/11/26 HSU: Treat selecting a diagnostic as a vim.diagnostic.jump, which will execute on_jump etc.
     ---@param workspace? boolean
     ---@param bufnr? integer
     ---@param severity_limit? vim.diagnostic.Severity
@@ -72,9 +79,9 @@ do -- Keymaps
             workspace = workspace or false,
             bufnr = bufnr or nil,
             severity_limit = severity_limit or nil,
-            attach_mappings = function(prompt_bufnr, _)
-                require('telescope.actions').select_default:replace(function()
-                    require('telescope.actions.set').select(prompt_bufnr, "default")
+            attach_mappings = function(prompt_bufnr, map)
+                local select_and_jump = function()
+                    require('telescope.actions.set').select(prompt_bufnr, 'default')
                     local selection = require('telescope.actions.state').get_selected_entry()
                     if not selection then
                         return
@@ -101,7 +108,10 @@ do -- Keymaps
                     if diag then
                         vim.schedule(function() vim.diagnostic.jump({ diagnostic = diag }) end)
                     end
-                end)
+                end
+
+                map('i', '<CR>', select_and_jump)
+                map('n', '<CR>', select_and_jump)
 
                 return true
             end,
@@ -110,7 +120,6 @@ do -- Keymaps
         builtin.diagnostics(opts)
     end
 
-    --- @format disable
     vim.keymap.set('n', '<leader><F1>', function() pick_diagnostics_and_jump_to_selection(false, 0) end)
     vim.keymap.set('n', '<leader><F2>', function() pick_diagnostics_and_jump_to_selection(false, 0, vim.diagnostic.severity.WARN) end)
     vim.keymap.set('n', '<leader><F3>', function() pick_diagnostics_and_jump_to_selection(true) end)
@@ -134,26 +143,33 @@ do -- Keymaps
     vim.keymap.set('n', '<leader>gco', builtin.lsp_outgoing_calls)
 end
 
--- TODO 12/05/26 HSU: Make this not error when Harpoon isn't installed.
-do -- Harpoon
-    local harpoon = require('harpoon')
+do
+    ------------------------------
+    -- Harpoon Telescope Picker --
+    ------------------------------
 
-    local conf = require("telescope.config").values
-    local function toggle_telescope(harpoon_files)
+    -- TODO 20/11/26 HSU: I have not used this once in my freaking life.
+    local function open_harpoon_picker(harpoon_files)
+        local conf = require('telescope.config').values
         local file_paths = {}
         for _, item in ipairs(harpoon_files.items) do
             table.insert(file_paths, item.value)
         end
 
-        require("telescope.pickers").new({}, {
-            prompt_title = "Harpoon",
-            finder = require("telescope.finders").new_table({
-                results = file_paths,
-            }),
+        require('telescope.pickers').new({}, {
+            prompt_title = 'Harpoon',
+            finder = require('telescope.finders').new_table({ results = file_paths }),
             previewer = conf.file_previewer({}),
             sorter = conf.generic_sorter({}),
         }):find()
     end
 
-    vim.keymap.set("n", "<leader>hmt", function() toggle_telescope(harpoon:list()) end)
+    vim.keymap.set('n', '<leader>hmt', function()
+        local harpoon_ok, harpoon = pcall(require, 'harpoon')
+        if not harpoon_ok then
+            vim.notify('Harpoon not available. Add it, or remove this mapping (<leader>hmt).', vim.log.levels.ERROR)
+            return
+        end
+        open_harpoon_picker(harpoon:list())
+    end)
 end

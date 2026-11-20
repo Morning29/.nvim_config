@@ -1,4 +1,4 @@
-require("oil").setup({
+require('oil').setup({
     -- Oil will take over directory buffers (e.g. `vim .` or `:e src/`)
     -- Set to false if you want some other plugin (e.g. netrw) to open when you edit directories.
     default_file_explorer = true,
@@ -18,18 +18,18 @@ require("oil").setup({
     -- Buffer-local options to use for oil buffers
     buf_options = {
         buflisted = false,
-        bufhidden = "hide",
+        bufhidden = 'hide',
     },
     -- Window-local options to use for oil buffers
     win_options = {
         wrap = false,
-        signcolumn = "auto",
+        signcolumn = 'auto',
         cursorcolumn = false,
-        foldcolumn = "0",
+        foldcolumn = '0',
         spell = false,
         list = false,
         conceallevel = 3,
-        concealcursor = "nvic",
+        concealcursor = 'nvic',
     },
     -- Send deleted files to the trash instead of permanently deleting them (:help oil-trash)
     delete_to_trash = true,
@@ -53,7 +53,7 @@ require("oil").setup({
     },
     -- Constrain the cursor to the editable parts of the oil buffer
     -- Set to `false` to disable, or "name" to keep it on the file names
-    constrain_cursor = "editable",
+    constrain_cursor = 'editable',
     -- Set to true to watch the filesystem for changes and reload oil
     watch_for_changes = false, -- false,
     -- Keymaps in oil buffer. Can be any value that `vim.keymap.set` accepts OR a table of keymap
@@ -63,21 +63,21 @@ require("oil").setup({
     -- Set to `false` to remove a keymap
     -- See :help oil-actions for a list of all available actions
     keymaps = {
-        ["g?"] = { "actions.show_help", mode = "n" },
-        ["<CR>"] = "actions.select",
+        ['g?'] = { 'actions.show_help', mode = 'n' },
+        ['<CR>'] = 'actions.select',
         -- ["<C-s>"] = { "actions.select", opts = { vertical = true } },
         -- ["<C-h>"] = { "actions.select", opts = { horizontal = true } },
         -- ["<C-t>"] = { "actions.select", opts = { tab = true } },
-        ["gp"] = "actions.preview",
-        ["<C-c>"] = { "actions.close", mode = "n" },
-        ["<F5>"] = "actions.refresh",
-        ["-"] = { "actions.parent", mode = "n" },
-        ["="] = { "actions.open_cwd", mode = "n" },
-        ["`"] = { "actions.cd", mode = "n" },
+        ['gp'] = 'actions.preview',
+        ['<C-c>'] = { 'actions.close', mode = 'n' },
+        ['<F5>'] = 'actions.refresh',
+        ['-'] = { 'actions.parent', mode = 'n' },
+        ['='] = { 'actions.open_cwd', mode = 'n' },
+        ['`'] = { 'actions.cd', mode = 'n' },
         -- ["g~"] = { "actions.cd", opts = { scope = "tab" }, mode = "n" },
-        ["gs"] = { "actions.change_sort", mode = "n" },
-        ["gx"] = "actions.open_external",
-        ["g."] = { "actions.toggle_hidden", mode = "n" },
+        ['gs'] = { 'actions.change_sort', mode = 'n' },
+        ['gx'] = 'actions.open_external',
+        ['g.'] = { 'actions.toggle_hidden', mode = 'n' },
         -- ["g\\"] = { "actions.toggle_trash", mode = "n" },
     },
 
@@ -97,14 +97,14 @@ require("oil").setup({
         -- end,
         -- Sort file names with numbers in a more intuitive order for humans.
         -- Can be "fast", true, or false. "fast" will turn it off for large directories.
-        natural_order = "fast",
+        natural_order = 'fast',
         -- Sort file and directory names case insensitive
         case_insensitive = true,
         sort = {
             -- sort order can be "asc" or "desc"
             -- see :help oil-columns to see which columns are sortable
-            { "type", "asc" },
-            { "name", "asc" },
+            { 'type', 'asc' },
+            { 'name', 'asc' },
         },
         -- Customize the highlight group for the file name
         -- highlight_filename = function(entry, is_hidden, is_link_target, is_link_orphan)
@@ -143,7 +143,7 @@ require("oil").setup({
         -- optionally override the oil buffers window title with custom function: fun(winid: integer): string
         get_win_title = nil,
         -- preview_split: Split direction: "auto", "left", "right", "above", "below".
-        preview_split = "below",
+        preview_split = 'below',
         -- This is the config that will be passed to nvim_open_win.
         -- Change values here to customize the layout
         override = function(conf)
@@ -155,7 +155,7 @@ require("oil").setup({
         -- Whether the preview window is automatically updated when the cursor is moved
         update_on_cursor_moved = true,
         -- How to open the preview window "load"|"scratch"|"fast_scratch"
-        preview_method = "fast_scratch",
+        preview_method = 'fast_scratch',
         -- A function that returns true to disable preview on a file e.g. to avoid lag
         disable_preview = function(filename)
             return false
@@ -195,7 +195,7 @@ require("oil").setup({
         min_height = { 5, 0.1 },
         height = nil,
         border = nil,
-        minimized_border = "none",
+        minimized_border = 'none',
         win_options = {
             winblend = 0,
         },
@@ -210,7 +210,7 @@ require("oil").setup({
     },
 })
 
-require("oil-git").setup({
+require('oil-git').setup({
     debounce_ms = 50,
     show_file_highlights = true,
     show_directory_highlights = false,
@@ -219,8 +219,8 @@ require("oil-git").setup({
     show_ignored_files = true,       -- Show ignored file status
     show_ignored_directories = true, -- Show ignored directory status
     show_branch = false,             -- Show current Git branch in oil buffers
-    branch_format = "branch: %s",    -- Format string for branch display
-    symbol_position = "signcolumn",  -- "eol", "signcolumn", or "none"
+    branch_format = 'branch: %s',    -- Format string for branch display
+    symbol_position = 'signcolumn',  -- "eol", "signcolumn", or "none"
     can_use_signcolumn = function(_)
         return true
     end,                           -- Optional callback(bufnr): nil|bool|string
@@ -228,24 +228,24 @@ require("oil-git").setup({
     debug = false,                 -- false, "minimal", or "verbose"
     symbols = {
         file = {
-            added     = "+", -- = "+",
-            modified  = " ", -- = "~",
-            renamed   = "R", -- = "->",
-            deleted   = "D", -- = "D",
-            copied    = "C", -- = "C",
-            conflict  = "!", -- = "!",
-            untracked = "?", -- = "?",
-            ignored   = " ", -- = "o"
+            added     = '+', -- = "+",
+            modified  = ' ', -- = "~",
+            renamed   = 'R', -- = "->",
+            deleted   = 'D', -- = "D",
+            copied    = 'C', -- = "C",
+            conflict  = '!', -- = "!",
+            untracked = '?', -- = "?",
+            ignored   = ' ', -- = "o"
         },
         directory = {
-            added     = "+", -- = "*",
-            modified  = "~", -- = "*",
-            renamed   = "*", -- = "*",
-            deleted   = "-", -- = "*",
-            copied    = "*", -- = "*",
-            conflict  = "~", -- = "!",
-            untracked = "?", -- = "*",
-            ignored   = " ", -- = "o"
+            added     = '+', -- = "*",
+            modified  = '~', -- = "*",
+            renamed   = '*', -- = "*",
+            deleted   = '-', -- = "*",
+            copied    = '*', -- = "*",
+            conflict  = '~', -- = "!",
+            untracked = '?', -- = "*",
+            ignored   = ' ', -- = "o"
         },
     },
     highlights = {
@@ -262,26 +262,25 @@ require("oil-git").setup({
     },
 })
 
--- TODO 03/11/26 HSU: This thing just simply does not work!
-require("oil-lsp-diagnostics").setup({
+require('oil-lsp-diagnostics').setup({
     count = true,
     parent_dirs = true,
     diagnostic_colors = {
-        error = "DiagnosticError",
-        warn  = "DiagnosticWarn",
-        info  = "DiagnosticInfo",
-        hint  = "DiagnosticHint",
+        error = 'DiagnosticError',
+        warn  = 'DiagnosticWarn',
+        info  = 'DiagnosticInfo',
+        hint  = 'DiagnosticHint',
     },
-    -- TODO 24/10/26 HSU: Use actual symbols from vim.diagnostics.
+    -- TODO 24/10/26 HSU: Maybe use the actual symbols from vim.diagnostics?
     diagnostic_symbols = {
-        error = "",
-        warn = "",
-        info = "",
-        hint = "",
-    }
+        error = '',
+        warn = '',
+        info = '',
+        hint = '',
+    },
 })
 
-vim.keymap.set("n", "<leader>pv", function()
-    local oil = require("oil")
+vim.keymap.set('n', '<leader>pv', function()
+    local oil = require('oil')
     oil.open()
-end, { desc = "Open parent directory" })
+end, { desc = 'Open parent directory' })
