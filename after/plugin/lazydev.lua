@@ -1,3 +1,6 @@
 require('lazydev').setup({
-    library = { path = 'wezterm-types', mods = { 'wezterm' } },
+    library = {
+        vim.fn.stdpath('config'),
+        { path = 'wezterm-types', mods = { 'wezterm' } },
+    },
 })

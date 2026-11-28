@@ -1,4 +1,5 @@
 require("morning.util")
 require("morning.options")
+require("morning.syntax")
 require("morning.remap")
 require("morning.pack")

@@ -16,18 +16,15 @@ require('gitsigns').setup({
     },
     auto_attach                  = true,
     attach_to_untracked          = false,
-    current_line_blame           = false, -- Toggle with `:Gitsigns toggle_current_line_blame`
+    current_line_blame           = false,
     current_line_blame_opts      = {
         virt_text = true,
-        virt_text_pos = 'eol', -- 'eol' | 'overlay' | 'right_align'
+        virt_text_pos = 'eol',
         delay = 1000,
         ignore_whitespace = false,
         virt_text_priority = 100,
     },
-    current_line_blame_formatter = '<author>|<author_time:%Y-%m-%d %H:%M>|<summary>',
-    -- current_line_blame_formatter_opts = {
-    --     relative_time = false,
-    -- },
+    current_line_blame_formatter = '<author>|<author_time:%Y-%m-%d %H:%M> (<author_time:%R>)|<summary>',
     sign_priority                = 6,
     update_debounce              = 100,
     status_formatter             = nil,   -- Use default
@@ -69,19 +66,21 @@ require('gitsigns').setup({
             end
         end)
 
-        map('n', '<leader>vrh', gitsigns.reset_hunk)
-        map('v', '<leader>vrh', function() gitsigns.reset_hunk{ vim.fn.line('.'), vim.fn.line('v') } end)
-        map('n', '<leader>vrb', gitsigns.reset_buffer)
-        map('n', '<leader>vss', gitsigns.stage_buffer)
-        map('n', '<leader>vsh', gitsigns.stage_hunk)
-        map('n', '<leader>vph', gitsigns.preview_hunk)
-        map('n', '<leader>vpi', gitsigns.preview_hunk_inline)
-        map('n', '<leader>vbb', function() gitsigns.blame_line{ full = true } end)
-        map('n', '<leader>vtb', gitsigns.toggle_current_line_blame)
-        map('n', '<leader>vdd', gitsigns.diffthis)
-        map('n', '<leader>vdD', function() gitsigns.diffthis('~') end)
+        map({ 'o', 'x' }, 'hgh', ':<C-U>Gitsigns select_hunk<CR>', { desc = 'Git hunk text object' })
 
-        -- Git hunk text object
-        map({ 'o', 'x' }, 'hgh', ':<C-U>Gitsigns select_hunk<CR>')
+        --- @format disable
+        local visual_reset_hunk = function() gitsigns.reset_hunk{ vim.fn.line('.'), vim.fn.line('v') } end
+        map('n', '<leader>vrh', gitsigns.reset_hunk,                               { desc = 'Git reset hunk'          })
+        map('v', '<leader>vrh', visual_reset_hunk,                                 { desc = 'Visual git reset hunk'   })
+        map('n', '<leader>vrb', gitsigns.reset_buffer,                             { desc = 'Git reset buffer'        })
+        map('n', '<leader>vss', gitsigns.stage_buffer,                             { desc = 'Git stage buffer'        })
+        map('n', '<leader>vsh', gitsigns.stage_hunk,                               { desc = 'Git stage hunk'          })
+        map('n', '<leader>vph', gitsigns.preview_hunk,                             { desc = 'Git preview hunk'        })
+        map('n', '<leader>vpi', gitsigns.preview_hunk_inline,                      { desc = 'Git preview hunk inline' })
+        map('n', '<leader>vbb', function() gitsigns.blame_line{ full = true } end, { desc = 'Git blame line hunk'     })
+        map('n', '<leader>vbt', gitsigns.toggle_current_line_blame,                { desc = 'Git current linke blame' })
+        map('n', '<leader>vdd', gitsigns.diffthis,                                 { desc = 'Git diff against index'  })
+        map('n', '<leader>vdi', gitsigns.toggle_word_diff,                         { desc = 'Git diff inline'  })
+        map('n', '<leader>vdD', function() gitsigns.diffthis('~') end,             { desc = 'Git diff'                })
     end,
 })

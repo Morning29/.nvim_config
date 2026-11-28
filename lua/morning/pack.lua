@@ -3,10 +3,7 @@ if vim.g.pack_loaded then
 end
 
 if vim.pack == nil then
-    vim.notify(
-        'vim.pack is not available. This config needs nvim-0.12+',
-        vim.log.levels.ERROR
-    )
+    vim.notify('vim.pack is not available. This config needs nvim-0.12+', vim.log.levels.ERROR)
     return
 end
 
@@ -66,6 +63,7 @@ vim.pack.add({
     gh'DrKJeff16/wezterm-types',
     gh'folke/lazydev.nvim', -- wezterm-types
     --
+    gh'folke/which-key.nvim',
     gh'folke/flash.nvim',
     gh'folke/todo-comments.nvim',
     gh'junegunn/vim-easy-align',

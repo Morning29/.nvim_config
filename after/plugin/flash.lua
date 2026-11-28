@@ -24,8 +24,8 @@ require('flash').setup{
     },
 }
 
-vim.keymap.set({ 'n', 'x' }, ',', function() require('flash').jump() end)
-vim.keymap.set({ 'o',     }, ',', function() require('flash').remote() end)
+vim.keymap.set({ 'n', 'x' }, ',', function() require('flash').jump() end, { desc = 'Flash search' })
+vim.keymap.set({ 'o' }, ',', function() require('flash').remote() end, { desc = 'Flash search motion' })
 
 vim.keymap.set({ 'n', 'x', 'o' }, '<F5>', function()
     require('flash').treesitter({
@@ -35,15 +35,16 @@ vim.keymap.set({ 'n', 'x', 'o' }, '<F5>', function()
             ['['] = 'prev',
         },
     })
-end, { desc = 'Treesitter incremental selection' })
+end, { desc = 'Flash treesitter incremental select' })
 
 
 vim.keymap.set('n', '<leader>,s', function()
     require('flash').jump({
         pattern = vim.fn.expand('<cword>'),
     })
-end)
+end, { desc = 'Flash search cword' })
 
+-- TODO 28/11/26 HSU: Maybe put this on a better map? Is this useful?
 vim.keymap.set('n', '<leader>,d', function()
     require('flash').jump({
         ---@param win number
@@ -64,4 +65,4 @@ vim.keymap.set('n', '<leader>,d', function()
             state:restore()
         end,
     })
-end)
+end, { desc = 'Flash diagnostics' })

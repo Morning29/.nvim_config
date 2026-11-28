@@ -18,12 +18,14 @@ luasnip.setup({
 })
 
 do
-    --------------------------------------------------------------------------------------------------------------------
-    -- Autocmds --------------------------------------------------------------------------------------------------------
-    --------------------------------------------------------------------------------------------------------------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
+    -- Snippet Prison Reform and Renovation ----------------------------------------------------------------------------------------------------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
 
     local snippets_group = vim.api.nvim_create_augroup('morning_snippets', { clear = true })
 
+    -- NOTE 21/11/26 HSU: When inserting snippets, especially ones with lots of nodes, entering normal mode will now
+    -- grant you pardon, instead of having to Serve Your Time by spamming the jump key.
     vim.api.nvim_create_autocmd('ModeChanged', {
         group = snippets_group,
         desc = 'Press Escape to Escape out of Snippet Prison.',
@@ -36,6 +38,9 @@ do
         end,
     })
 
+    -- NOTE 21/11/26 HSU: `vim.opt.guicursor` treats select and visual modes the same. These autocmds make them appear
+    -- different. The only common use I have for select mode is for snippets, so I also change the appearance of the
+    -- Visual hl group to make stuff clear during snippet insertion.
     local visual_bg = vim.api.nvim_get_hl(0, { name = 'Visual' }).bg
     local editor_fg = vim.api.nvim_get_hl(0, { name = 'SpecialKey' }).fg
     vim.api.nvim_create_autocmd('ColorScheme', {
@@ -49,6 +54,7 @@ do
         end,
     })
     vim.api.nvim_create_autocmd('ModeChanged', {
+        desc = 'Change visual mode (which select mode uses) cursor shape and appearance when entering select mode.',
         group = snippets_group,
         pattern = '*:s*',
         ---@param _ vim.api.keyset.create_autocmd.callback_args
@@ -58,6 +64,7 @@ do
         end,
     })
     vim.api.nvim_create_autocmd('ModeChanged', {
+        desc = 'Revert visual mode (which select mode uses) cursor shape and appearance when leaving select mode.',
         group = snippets_group,
         pattern = '*s:*',
         ---@param _ vim.api.keyset.create_autocmd.callback_args
@@ -71,10 +78,11 @@ end
 local all_snips = {}
 
 do
-    ----------------------------------------------------------------------------------------------------------------
-    -- Dated todo comments -----------------------------------------------------------------------------------------
-    ----------------------------------------------------------------------------------------------------------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
+    -- NOTE 21/11/26 HSU: Dated todo comments --------------------------------------------------------------------------------------------------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
 
+    -- TODO 27/11/26 HSU: Use the actual keywords from the todo comments plugin.
     local todo_snippet_keywords = {
         ['TODO']     = 9,
         ['NOTE']     = 7,
@@ -117,9 +125,9 @@ do
 end
 
 do
-    ----------------------------------------------------------------------------------------------------------------
-    -- ODD named Odin fields ---------------------------------------------------------------------------------------
-    ----------------------------------------------------------------------------------------------------------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
+    -- ODD named Odin fields -------------------------------------------------------------------------------------------------------------------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
 
     local oddname_types = { 'string', 'cstring', '[]u8', '[]byte', '[]rune' }
 
@@ -145,9 +153,9 @@ do
 end
 
 do
-    ----------------------------------------------------------------------------------------------------------------
-    -- Section comments (Like this one) ----------------------------------------------------------------------------
-    ----------------------------------------------------------------------------------------------------------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
+    -- Section commetns (Like this one) --------------------------------------------------------------------------------------------------------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
 
     -- TODO 18/11/26 HSU: This doesn't handle/breaks when inserting newlines while typing section comments. That's
     -- not what they're intended for anyway, so I don't care for now.
@@ -200,8 +208,8 @@ do
             min_width = function()
                 -- TODO 18/11/26 HSU: Maybe properly handle `textwidth` instead of just setting it to 120? 150 makes
                 -- more sense for my current setup.
-                -- return math.max(vim.bo.textwidth, 150)
-                return vim.bo.textwidth
+                return math.max(vim.bo.textwidth, 150)
+                -- return vim.bo.textwidth
             end,
         }, {
             trig = 'Section Comment',

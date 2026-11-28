@@ -1,8 +1,8 @@
 require('telescope').setup({
     defaults = {
         -- path_display = { "absolute" },
-        layout_strategy = 'flex',
-        layout_config = {
+        layout_strategy       = 'vertical',
+        layout_config         = {
             vertical = {
                 height = 0.9,
                 preview_cutoff = 40,
@@ -17,16 +17,22 @@ require('telescope').setup({
             },
         },
         dynamic_preview_title = true,
-        results_title = false,
-        preview_title = false,
-        borderchars = { ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ' },
-        selection_caret = '  ',
-        file_ignore_patterns = {
+        results_title         = false,
+        preview_title         = false,
+        borderchars           = { ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ' },
+        -- borderchars        = { '─', '│', '─', '│', '┌', '┐', '┘', '└' },
+        selection_caret       = '  ',
+        file_ignore_patterns  = {
             '[\\/]nvidia_samples[\\/]', -- TODO 12/05/26 HSU: Somehow make these local to the relevant projects.
             '^%.git[\\/]',
             '[\\/]%.git[\\/]',
+            '^%.cache[\\/]',
+            '[\\/]%.cache[\\/]',
             '^%.vs[\\/]',
             '[\\/]%.vs[\\/]',
+            '^%bin[\\/]',
+            '[\\/]%bin[\\/]',
+            '[\\/]%clangd[\\/]',
             '%.bin$',
             '%.dds$',
             '%.exe$',
@@ -74,7 +80,7 @@ do
     ---@param workspace? boolean
     ---@param bufnr? integer
     ---@param severity_limit? vim.diagnostic.Severity
-    local pick_diagnostics_and_jump_to_selection = function(workspace, bufnr, severity_limit)
+    local pick_diags_and_jump_to_selection = function(workspace, bufnr, severity_limit)
         local opts = {
             workspace = workspace or false,
             bufnr = bufnr or nil,
@@ -120,27 +126,33 @@ do
         builtin.diagnostics(opts)
     end
 
-    vim.keymap.set('n', '<leader><F1>', function() pick_diagnostics_and_jump_to_selection(false, 0) end)
-    vim.keymap.set('n', '<leader><F2>', function() pick_diagnostics_and_jump_to_selection(false, 0, vim.diagnostic.severity.WARN) end)
-    vim.keymap.set('n', '<leader><F3>', function() pick_diagnostics_and_jump_to_selection(true) end)
-    vim.keymap.set('n', '<leader><F4>', function() pick_diagnostics_and_jump_to_selection(true, nil, vim.diagnostic.severity.WARN) end)
+    local WARN = vim.diagnostic.severity.WARN
+    --- @format disable
+    vim.keymap.set('n', '<leader><F1>', function() pick_diags_and_jump_to_selection(false, 0,   nil ) end, { desc = 'Telescope all buffer diagnostics'               })
+    vim.keymap.set('n', '<leader><F2>', function() pick_diags_and_jump_to_selection(false, 0,   WARN) end, { desc = 'Telescope buffer diagnostic warnings and worse' })
+    vim.keymap.set('n', '<leader><F3>', function() pick_diags_and_jump_to_selection(true,  nil, nil ) end, { desc = 'Telescope all workspace diagnostics'            })
+    vim.keymap.set('n', '<leader><F4>', function() pick_diags_and_jump_to_selection(true,  nil, WARN) end, { desc = 'Telescope buffer diagnostic warnings and worse' })
 
-    vim.keymap.set('n', '<leader>ff', function() builtin.find_files({ no_ignore = true }) end)
-    vim.keymap.set('n', '<leader>fF', builtin.git_files)
-    vim.keymap.set('n', '<leader>fc', builtin.git_status)
-    vim.keymap.set('n', '<leader>fg', builtin.live_grep)
-    vim.keymap.set('n', '<leader>fb', builtin.buffers)
-    vim.keymap.set('n', '<leader>fh', builtin.help_tags)
-    vim.keymap.set('n', '<leader>fs', function() builtin.lsp_document_symbols({ symbol_width = 120 }) end)
-    vim.keymap.set('n', '<leader>fS', function() builtin.lsp_dynamic_workspace_symbols({ fname_width = 40, symbol_width = 80 }) end)
+    -- vim.keymap.set('n', '<leader>fs', function() builtin.lsp_document_symbols({ symbol_width = 120 }) end,                           { desc = 'Telescope document symbols' })
 
-    vim.keymap.set('n', '<leader>gi', builtin.lsp_implementations)
-    vim.keymap.set('n', '<leader>gr', builtin.lsp_references)
-    vim.keymap.set('n', '<leader>gd', builtin.lsp_definitions)
-    vim.keymap.set('n', '<leader>gt', builtin.lsp_type_definitions)
+    local document_symbols  = function() builtin.lsp_document_symbols({ symbol_width = 120 }) end
+    local workspace_symbols = function() builtin.lsp_dynamic_workspace_symbols({ fname_width = 40, symbol_width = 80 }) end
+    local find_files        = function() builtin.find_files({ no_ignore = true }) end
 
-    vim.keymap.set('n', '<leader>gci', builtin.lsp_incoming_calls)
-    vim.keymap.set('n', '<leader>gco', builtin.lsp_outgoing_calls)
+    vim.keymap.set('n', '<leader>fs',  document_symbols,             { desc = 'Telescope document symbols'  })
+    vim.keymap.set('n', '<leader>fS',  workspace_symbols,            { desc = 'Telescope workspace symbols' })
+    vim.keymap.set('n', '<leader>ff',  find_files,                   { desc = 'Telescope files'             })
+    vim.keymap.set('n', '<leader>fF',  builtin.git_files,            { desc = 'Telescope git files'         })
+    vim.keymap.set('n', '<leader>fc',  builtin.git_status,           { desc = 'Telescope git status'        })
+    vim.keymap.set('n', '<leader>fg',  builtin.live_grep,            { desc = 'Telescope grep'              })
+    vim.keymap.set('n', '<leader>fb',  builtin.buffers,              { desc = 'Telescope buffers'           })
+    vim.keymap.set('n', '<leader>fh',  builtin.help_tags,            { desc = 'Telescope help'              })
+    vim.keymap.set('n', '<leader>gi',  builtin.lsp_implementations,  { desc = 'Telescope implementations'   })
+    vim.keymap.set('n', '<leader>gr',  builtin.lsp_references,       { desc = 'Telescope references'        })
+    vim.keymap.set('n', '<leader>gd',  builtin.lsp_definitions,      { desc = 'Telescope definitions'       })
+    vim.keymap.set('n', '<leader>gt',  builtin.lsp_type_definitions, { desc = 'Telescope type definitions'  })
+    vim.keymap.set('n', '<leader>gci', builtin.lsp_incoming_calls,   { desc = 'Telescope incoming calls'    })
+    vim.keymap.set('n', '<leader>gco', builtin.lsp_outgoing_calls,   { desc = 'Telescope outgoing calls'    })
 end
 
 do

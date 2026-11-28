@@ -26,18 +26,17 @@ require('oil').setup({
     constrain_cursor = 'editable',
     watch_for_changes = true, -- Watch the filesystem and reload oil on changes
     keymaps = {
-        ['<CR>']  = 'actions.select',
-        ['<F5>']  = 'actions.refresh',
-        ['gp']    = 'actions.preview',
-        ['gx']    = 'actions.open_external',
-        ['-']     = { 'actions.parent', mode = 'n' },
-        ['<C-c>'] = { 'actions.close', mode = 'n' },
-        ['=']     = { 'actions.open_cwd', mode = 'n' },
-        ['`']     = { 'actions.cd', mode = 'n' },
-        ['g.']    = { 'actions.toggle_hidden', mode = 'n' },
-        ['g?']    = { 'actions.show_help', mode = 'n' },
-        ['gs']    = { 'actions.change_sort', mode = 'n' },
-        ['q']     = { 'actions.close', mode = 'n' },
+        ['gp']    = { 'actions.preview', opts = { desc = 'Oil toggle preview', horizontal = true } },
+        ['-']     = { 'actions.parent', opts = { desc = 'Oil parent' }, mode = 'n' },
+        ['<C-c>'] = { 'actions.close', opts = { desc = 'Oil close' }, mode = 'n' },
+        ['=']     = { 'actions.open_cwd', opts = { desc = 'Oil open cwd' }, mode = 'n' },
+        ['`']     = { 'actions.cd', opts = { desc = 'Oil cd' }, mode = 'n' },
+        ['g.']    = { 'actions.toggle_hidden', opts = { desc = 'Oil toggle hidden' }, mode = 'n' },
+        ['g?']    = { 'actions.show_help', opts = { desc = 'Oil help' }, mode = 'n' },
+        ['gs']    = { 'actions.change_sort', opts = { desc = 'Oil change sort' }, mode = 'n' },
+        ['<CR>']  = { 'actions.select', opts = { desc = 'Oil select' } },
+        ['<F5>']  = { 'actions.refresh', opts = { desc = 'Oil refresh' } },
+        ['gx']    = { 'actions.open_external', opts = { desc = 'Oil open external' } },
     },
     use_default_keymaps = false,
     view_options = {
@@ -56,22 +55,36 @@ require('oil').setup({
         rm  = function(path) return false end,
     },
     float = {
-        padding       = 8,
-        max_width     = 0,
-        max_height    = 0,
+        padding       = 2,
+        max_width     = 0.8,
+        max_height    = 0.9,
+        -- border     = { '┌', '─', '┐', '│', '┘', '─', '└', '│' },
         border        = { ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ' },
-        win_options   = { winblend = 0 },
-        get_win_title = nil,                            -- fun(winid: integer): string
+        win_options   = {
+            winblend     = 0,
+            winhighlight = 'EndOfBuffer:,SignColumn:,NormalFloat:MsgArea,FloatBorder:Comment,FloatTitle:SpecialKey',
+        },
+        get_win_title = nil, -- fun(winid: integer): string
         preview_split = 'below',
-        override      = function(conf) return conf end, -- TODO 20/11/26 HSU: Could fix highlights/layout with this. return conf
+        ---@param conf vim.api.keyset.win_config
+        ---@return vim.api.keyset.win_config
+        override      = function(conf)
+            -- conf.style = 'minimal'
+            return conf
+        end, -- TODO 20/11/26 HSU: Could fix highlights/layout with this. return conf
     },
     preview_win = {
         update_on_cursor_moved = true,
-        preview_method         = 'fast_scratch',
+        preview_method         = 'scratch',
         ---@param _ string (filename)
         ---@return boolean
         disable_preview        = function(_) return false end,
-        win_options            = {}, -- Window-local options to use for preview window buffers
+        -- border              = { '┌', '─', '┐', '│', '┘', '─', '└', '│' },
+        border                 = { ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ' },
+        win_options            = {
+            winblend = 0,
+            winhighlight = 'EndOfBuffer:,SignColumn:,NormalFloat:MsgArea,FloatBorder:Comment,FloatTitle:SpecialKey',
+        },
     },
     -- Configuration for the floating action confirmation window
     confirmation = {
@@ -82,7 +95,7 @@ require('oil').setup({
         min_height  = { 5, 0.1 },  -- max(5 rows, 10% of total)
         height      = nil,
         border      = nil,
-        win_options = { winblend = 30 },
+        win_options = { winblend = 0 },
     },
     -- Configuration for the floating progress window
     progress = {
@@ -133,5 +146,5 @@ require('oil-lsp-diagnostics').setup({
     diagnostic_symbols = { error = '', warn = '', info = '', hint = '' },
 })
 
-vim.keymap.set('n', '<leader>pv', function() require('oil').open() end)
-vim.keymap.set('n', '<leader>pf', function() require('oil').open_float() end)
+vim.keymap.set('n', '<leader>pv', function() require('oil').open() end, { desc = 'Oil window' })
+vim.keymap.set('n', '<leader>pf', function() require('oil').open_float() end, { desc = 'Oil float' })

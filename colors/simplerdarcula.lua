@@ -80,14 +80,13 @@ local c = {
         text          = '#545c7e',
         add_gutter    = '#384C38',
         change_gutter = '#374752',
-        delete_gutter = '#656E76',
+        delete_gutter = '#A64141', --656E76',
     },
 }
-
 local default_groups = {
     custom = {
         Italic = { italic = true },
-        Blink = { fg = c.fg_editor, blink = true },
+        Blink  = { fg = c.fg_editor, blink = true },
     },
     builtin = {
         Normal                     = { fg = c.fg_normal, bg = c.bg_normal },
@@ -107,9 +106,9 @@ local default_groups = {
         CurSearch                  = { bg = c.bg_cursearch, bold = true },
         IncSearch                  = { bg = c.bg_incsearch, bold = true },
         MatchParen                 = { bg = c.bg_incsearch },
-        Cursor                     = { fg = c.bg_normal, bg = c.fg_normal, reverse = false, nocombine = true },
-        MCursor                    = { fg = c.bg_normal, bg = c.fg_editor, reverse = false },
-        MCursorVisual              = { fg = c.bg_normal, bg = c.fg_editor, reverse = false },
+        Cursor                     = { fg = c.bg_normal, bg = c.fg_normal, nocombine = true },
+        MCursor                    = { fg = c.bg_normal, bg = c.fg_editor },
+        MCursorVisual              = { fg = c.bg_normal, bg = c.fg_editor },
         CursorLine                 = { bg = c.bg_cursorline },
         CursorLineNr               = { fg = c.fg_cursorlinenr },
         LineNr                     = { fg = c.fg_gutter },
@@ -165,6 +164,7 @@ local default_groups = {
         Tag                        = { link = 'Underlined' },
         Typedef                    = { link = 'Type' },
         Exception                  = { link = 'Error' },
+        Tooltip                    = { fg = c.fg_editor, reverse = true },
         --
         cDefine                    = { fg = c.fg_keyword },
         cTypedef                   = { fg = c.fg_keyword },
@@ -246,7 +246,6 @@ local default_groups = {
         WildMenu             = { fg = '#ff0122', bg = '#a6c460' },
         Menu                 = { fg = '#ff0125', bg = '#a6c463' },
         Scrollbar            = { fg = '#ff0126', bg = '#a6c464' },
-        Tooltip              = { fg = '#ff0127', bg = '#a6c465' },
         TermCursor           = { fg = '#ff0128', bg = '#a6c466' },
         TermCursorNC         = { fg = '#ff0129', bg = '#a6c467' },
         CursorLineFold       = { fg = '#ff012e', bg = '#a6c46c' },
@@ -344,6 +343,9 @@ local plugin_groups = {
         GitSignsStagedAddLn          = { link = 'GitSignsAdd' },
         GitSignsStagedChangeLn       = { link = 'GitSignsChange' },
         GitSignsStagedChangedeleteLn = { link = 'GitSignsChange' },
+        GitSignsAddInline            = { bg = c.diff.add_gutter },
+        GitSignsDeleteInline         = { bg = c.diff.delete_gutter },
+        GitSignsChangeInline         = { bg = c.diff.change_gutter },
     },
     ['oil-git'] = {
         OilDir                 = { fg = c.fg_function, bold = true },

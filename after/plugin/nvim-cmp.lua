@@ -25,8 +25,8 @@ cmp.setup({
             name = 'spell',
             option = {
                 keep_all_entries = false,
-                enable_in_context = function()
-                    return true
+                enable_in_context = function(params)
+                    return require('cmp.config.context').in_treesitter_capture('spell')
                 end,
                 preselect_correct_word = true,
             },
@@ -156,7 +156,6 @@ cmp.setup({
     },
 })
 
--- s = cmp.mapping.confirm({ select = true }),
 cmp.setup.cmdline(':', {
     preselect = cmp.PreselectMode.None,
     mapping = {

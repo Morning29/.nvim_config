@@ -1,43 +1,91 @@
 vim.cmd('colorscheme simplerdarcula')
 
-vim.g.clipboard       = nil
+vim.g.clipboard        = nil
+vim.g.editorconfig     = true
 
-vim.opt.rnu           = true
-vim.opt.nu            = true
-vim.opt.mouse         = 'nvi'
-
-vim.opt.conceallevel  = 0
-vim.opt.cursorline    = true
-vim.opt.guicursor     = 'n-v-c-sm:block,i-ci-ve:ver25,r-cr-o:hor20'
-
-vim.opt.ignorecase    = true
-vim.opt.inccommand    = 'nosplit'
-
-vim.opt.tabstop       = 4
-vim.opt.softtabstop   = 4
-vim.opt.shiftwidth    = 4
-vim.opt.expandtab     = true
-
-vim.opt.smartindent   = true
-vim.opt.wrap          = false
-vim.opt.swapfile      = false
-vim.opt.backup        = false
-vim.opt.undofile      = true
-vim.opt.hlsearch      = true
-vim.opt.incsearch     = true
-vim.opt.termguicolors = true
-vim.opt.scrolloff     = 4
-
-vim.opt.more          = true
-vim.opt.signcolumn    = 'yes'
-vim.opt.updatetime    = 500
-vim.opt.list          = true
-
-vim.opt.foldenable    = false
-
-vim.opt.pumheight     = 30
-vim.opt.pumwidth      = 60
-vim.opt.textwidth     = 120
+vim.opt.rnu            = true
+vim.opt.nu             = true
+vim.opt.mouse          = 'nvi'
+vim.opt.conceallevel   = 0
+vim.opt.cursorline     = true
+vim.opt.guicursor      = 'n-v-c-sm:block,i-ci-ve:ver25,r-cr-o:hor20'
+vim.opt.ignorecase     = true
+vim.opt.inccommand     = 'nosplit'
+vim.opt.tabstop        = 4
+vim.opt.softtabstop    = 4
+vim.opt.shiftwidth     = 4
+vim.opt.expandtab      = true
+vim.opt.smartindent    = true
+vim.opt.wrap           = false
+vim.opt.swapfile       = false
+vim.opt.backup         = false
+vim.opt.undofile       = true
+vim.opt.hlsearch       = true
+vim.opt.incsearch      = true
+vim.opt.termguicolors  = true
+vim.opt.scrolloff      = 4
+vim.opt.more           = true
+vim.opt.signcolumn     = 'yes'
+vim.opt.updatetime     = 500
+vim.opt.list           = true
+vim.opt.foldenable     = false
+vim.opt.pumheight      = 30
+vim.opt.pumwidth       = 60
+vim.opt.textwidth      = 120
+vim.opt.cmdheight      = 1
+vim.opt.autowrite      = true
+vim.opt.laststatus     = 2
+vim.opt.shiftround     = true
+vim.opt.showmode       = false
+vim.opt.sidescrolloff  = 1
+vim.opt.smoothscroll   = true
+vim.opt.smartcase      = true
+vim.opt.splitkeep      = 'screen'
+vim.opt.virtualedit    = 'block,onemore'
+vim.opt.wildmode       = 'longest:full,full'
+vim.opt.fixeol         = false
+vim.opt.spell          = false
+vim.opt.spelllang      = 'en_us'
+vim.opt.spellfile      = vim.fn.stdpath('config') .. '/spell/en.utf-8.add'
+vim.opt.nrformats      = {
+    'bin',
+    'hex',
+    'alpha',
+}
+vim.opt.sessionoptions = {
+    'buffers',
+    'curdir',
+    'folds',
+    'globals',
+    'help',
+    'skiprtp',
+    'tabpages',
+    'winsize',
+}
+vim.opt.fillchars      = {
+    foldopen = 'V',
+    foldclose = '>',
+    fold = ' ',
+    foldsep = ' ',
+    diff = '╱',
+    eob = ' ',
+}
+vim.opt.shortmess      = vim.opt.shortmess + {
+    a = true, -- l+m+r+w ("1 lines, 2 bytes" -> "1L, 2B", "[Modified]" -> "[+]", "[readonly]" -> "[RO]", "written" -> "[w]", "appended" -> "[a]")
+    W = true, -- don't give "written" or "[w]" when writing a file
+    I = true, -- don't give the intro message when starting Vim
+    c = true, -- don't give |ins-completion-menu| messages ("-- XXX completion (YYY)", "match 1 of 2", "The only match", "Pattern not found", "Back at original", etc.)
+    C = true, -- don't give messages while scanning for ins-completion items, for instance "scanning tags"
+    t = true, -- truncate file message at the start if it is too long to fit on the command-line
+}
+vim.opt.formatoptions  = vim.opt.formatoptions + {
+    j = true,  -- Attempt to remove comment char(s) when joining comment lines with 'J'
+    c = true,  -- Autowrap comments when reaching 'textwidth'
+    r = false, -- Automatically insert comment char(s) when pressing <Enter> in insert mode
+    o = false, -- Automatically insert comment char(s) when using 'o' and 'O'
+    q = true,  -- Allow formatting of comments with 'gq'
+    l = true,  -- Don't format long lines in insert mode
+}
 
 -- NOTE 18/11/26 HSU: Comments wrap (gw etc.) at `textwidth`, regardless of filetype.
 -- TODO 18/11/26 HSU: Make this filetype dependent?
@@ -71,54 +119,11 @@ vim.api.nvim_create_autocmd('BufEnter', {
     end),
 })
 
-vim.opt.shortmess      = vim.opt.shortmess + {
-    a = true, -- l+m+r+w ("1 lines, 2 bytes" -> "1L, 2B", "[Modified]" -> "[+]", "[readonly]" -> "[RO]", "written" -> "[w]", "appended" -> "[a]")
-    W = true, -- don't give "written" or "[w]" when writing a file
-    I = true, -- don't give the intro message when starting Vim
-    c = true, -- don't give |ins-completion-menu| messages ("-- XXX completion (YYY)", "match 1 of 2", "The only match", "Pattern not found", "Back at original", etc.)
-    C = true, -- don't give messages while scanning for ins-completion items, for instance "scanning tags"
-    t = true, -- truncate file message at the start if it is too long to fit on the command-line, "<" will appear in the left most column; ignored in Ex mode
-}
-vim.opt.formatoptions  = vim.opt.formatoptions + {
-    j = true,  -- Attempt to remove comment char(s) when joining comment lines with 'J'
-    c = true,  -- Autowrap comments when reaching 'textwidth'
-    r = false, -- Automatically insert comment char(s) when pressing <Enter> in insert mode
-    o = false, -- Automatically insert comment char(s) when using 'o' and 'O'
-    q = true,  -- Allow formatting of comments with 'gq'
-    l = true,  -- Don't format long lines in insert mode
-}
-
-vim.opt.cmdheight      = 1
-vim.opt.autowrite      = true
-vim.opt.laststatus     = 2
-vim.opt.shiftround     = true
-vim.opt.showmode       = false
-
-vim.opt.sessionoptions = { 'buffers', 'curdir', 'tabpages', 'winsize', 'help', 'globals', 'skiprtp', 'folds' }
-
-vim.opt.sidescrolloff  = 1
-vim.opt.smoothscroll   = true
-
-vim.opt.smartcase      = true
-
-vim.opt.splitkeep      = 'screen'
-
-vim.opt.virtualedit    = 'block,onemore'
-vim.opt.wildmode       = 'longest:full,full'
-
-vim.opt.fillchars      = {
-    foldopen = 'V',
-    foldclose = '>',
-    fold = ' ',
-    foldsep = ' ',
-    diff = '╱',
-    eob = ' ',
-}
 
 do
-    --------------
-    -- Platform --
-    --------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
+    -- Platform-specific -----------------------------------------------------------------------------------------------------------------------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
 
     -- TODO 20/11/26 HSU: The 'wsl' block would probably want to falltrough into the 'unix' block. Although, when that
     -- becomes relevant I've ditched Windows, and I never have to worry about wsl ever again anyway.
@@ -140,10 +145,11 @@ do
     end
 end
 
+
 do
-    ---------------
-    -- nvim 0.13 --
-    ---------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
+    -- Version-specific ------------------------------------------------------------------------------------------------------------------------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
 
     -- NOTE 20/11/26 HSU: Any version greater than 0.13 also `vim.fn.has` 0.13.
     local nvim_013_or_greater = vim.fn.has('nvim-0.13') == 1
@@ -192,9 +198,9 @@ end
 
 
 do
-    ----------------
-    -- Statusline --
-    ----------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
+    -- Statusline ------------------------------------------------------------------------------------------------------------------------------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
 
     local custom_statusline =
         [[%{% v:lua.require('morning.util').status_line_mode() %}]] ..
@@ -213,10 +219,11 @@ do
     vim.opt.statusline = custom_statusline
 end
 
+
 do
-    --------------------
-    -- vim.diagnostic --
-    --------------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
+    -- vim.diagnostic --------------------------------------------------------------------------------------------------------------------------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
 
     local status = {}
     vim.diagnostic.config({
