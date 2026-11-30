@@ -162,7 +162,6 @@ do
 end
 
 local builtin = require('telescope.builtin')
--- local a = require('telescope.builtin.__internal').buffers
 
 do
     --------------------------------------------------------------------------------------------------------------------------------------------------
