@@ -112,7 +112,7 @@ vim.api.nvim_create_autocmd('BufWritePost', {
 ---@field enable_inlay_hints_implicit_return boolean?
 --- Adds inlay hints for unhandled optional result value. (#optional_ok and #optional_allocator_error) (default false)
 ---@field enable_inlay_hints_optional_result boolean?
---- Turns on syntax highlighting.
+--- Turns on synta<C-/>x highlighting.
 ---@field enable_semantic_tokens boolean?
 --- Turns on builtin snippets
 ---@field enable_snippets boolean?
@@ -135,7 +135,7 @@ vim.api.nvim_create_autocmd('BufWritePost', {
 --- (Enabled by default)
 ---@field enable_fade_untaken_when_branches boolean?
 --- Turns on running all workspace diagnostics using odin check. This is currently experimental and may cause
---- problems. A better option is using the `checker_path` feature to explicity tell `ols` the projects that it
+--- problems. A better option is using the `checker_path` feature to explicitly tell `ols` the projects that it
 --- should check. (experimental).
 ---@field enable_checker_workspace_diagnostics boolean?
 --- Automatically import packages that are not in your import on completion.
@@ -207,7 +207,7 @@ M.get_ols_options = function()
         enable_snippets                         = false,
         enable_procedure_snippet                = false,
         enable_checker_only_saved               = true,
-        enable_compiler_semantics               = true, -- TODO 17/10/26 HSU: Understand what this does.
+        enable_compiler_semantics               = true,
         enable_checker_on_change                = true,
         checker_on_change_delay                 = 1000,
         enable_fade_untaken_when_branches       = true,

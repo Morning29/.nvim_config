@@ -26,7 +26,7 @@ vim.api.nvim_create_autocmd('PackChanged', {
 -- about 3 useful snippets for real languages. I guess it's nice for when I have to write a few lines of a language
 -- I never use for some reason?
 -- TODO 19/11/26 HSU: Stretch goal: Replace LuaSnip with a plugin written by someone who isn't the must deranged
--- programmer of all time. Preferably someting that has even remotely readable docs.
+-- programmer of all time. Preferably something that has even remotely readable docs.
 -- TODO 19/11/26 HSU: Switch off my forks in case oil.nvim async fix/oil-lsp-diagnostics windows fixes are
 -- implemented. ('stevearc/oil.nvim', 'JezerM/oil-lsp-diagnostics.nvim')
 

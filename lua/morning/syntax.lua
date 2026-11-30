@@ -1,6 +1,6 @@
 --- NOTE 28/11/26 HSU: Neovim enables syntax by default, and setting `syntax` can lead to nvim sourcing various
 --- `syntax/<ft>.vim` for <ft>-s that I never use, which in turn leads to defining hundreds of garbage language groups.
---- Enabling ts_highlight before that happens tricks nvim into not putting a big skidmark in my :hi output. Buffers of
+--- Enabling ts_highlight before that happens tricks nvim into not putting a big skid mark in my :hi output. Buffers of
 --- the following filetypes might get no highlighting at all, unless they're handled in treesitter.lua.
 ---@type table<string, true>
 local unused_filetypes = {

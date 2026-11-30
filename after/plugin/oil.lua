@@ -24,7 +24,7 @@ require('oil').setup({
         autosave_changes = true,
     },
     constrain_cursor = 'editable',
-    watch_for_changes = true, -- Watch the filesystem and reload oil on changes
+    watch_for_changes = true, -- Watch the file system and reload oil on changes
     keymaps = {
         ['gp']    = { 'actions.preview', opts = { desc = 'Oil toggle preview', horizontal = true } },
         ['-']     = { 'actions.parent', opts = { desc = 'Oil parent' }, mode = 'n' },

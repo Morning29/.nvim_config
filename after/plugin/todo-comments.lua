@@ -8,7 +8,6 @@ require('todo-comments').setup({
         hint = { '#749cae', '#ff00ff' },
         edit = { 'Question', '#ff00ff' },
     },
-    -- NOTE 28/11/26 HSU: asfasdf
     -- TODO 27/11/26 HSU: Maybe make snippets with choice nodes for the variants? Maybe also give the choice to prepend
     -- 'PLEASE ' where it makes sense, to indicate that I REALLY want something done. Problem with just defining them
     -- straight up is that the non-PLEASE keyword gets matched first, and the PLEASE isn't highlighted.

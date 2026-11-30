@@ -2,87 +2,7 @@
 
 vim.g.colors_name = 'simplerdarcula'
 
-local fg_normal = '#e0e2ea'
-local c = {
-    NONE            = 'none',
-
-    fg_normal       = fg_normal,
-    fg_normal_sbar  = '#747474',
-    fg_float_sbar   = '#747474',
-    fg_punctuation  = fg_normal,
-    fg_string       = '#91b3d8',
-    fg_number       = '#FFFFFF',
-    fg_type         = '#b4b4b4',
-    fg_builtintype  = '#fcd3af',
-    fg_special      = '#fcd3af',
-    fg_operator     = fg_normal,
-    fg_border       = '#343434', -- buffer separator
-    fg_comment      = '#747474',
-    fg_keyword      = '#fcd3af',
-    fg_keyword_dim  = '#907964',
-    fg_cursorlinenr = '#747474',
-    fg_whitespace   = '#343434',
-    fg_gutter       = '#4b4b4b',
-    fg_sidebar      = '#ff00ff',
-    fg_variable     = '#e0e2ea',
-    fg_function     = '#d09b6e',
-    fg_field        = fg_normal,
-    fg_macro        = '#907964',
-    fg_statement    = '#fcd3af',
-    fg_identifier   = fg_normal,
-    fg_todo         = '#a6c43d',
-    fg_unused       = '#747474',
-    fg_constant     = fg_normal,
-    fg_editor       = '#ff9e64',
-    fg_editor_dim   = '#915a39',
-    fg_motion_label = '#dd0070',
-
-    bg_faint        = '#2c2c2c',
-    bg_light        = '#343434',
-    bg_dark         = '#262626',
-    bg_border       = '#242424',
-    bg_normal       = '#282828',
-    bg_normal_sbar  = '#343434',
-    bg_float        = '#464646',
-    bg_float_sbar   = '#4a4a4a',
-    bg_cursorline   = '#2f2f2f',
-    bg_visual       = '#4c3a27',
-    bg_visual_nos   = '#592b3c',
-    bg_search       = '#2d4c9d',
-    bg_incsearch    = '#2e58c1',
-    bg_cursearch    = '#0B4966',
-    bg_sidebar      = '#282828',
-    bg_statusline   = '#343434',
-
-    diag            = {
-        fg_error             = '#e26a75',
-        fg_warning           = '#ffc739',
-        fg_info              = '#d0d0d0',
-        fg_hint              = '#44798A',
-        fg_ok                = '#b8db87',
-        fg_unnecessary       = '#707070',
-
-        fg_vtext_error       = '#893038',
-        fg_vtext_warning     = '#463B12',
-        fg_vtext_info        = '#404040',
-        fg_vtext_hint        = '#404040',
-        fg_vtext_ok          = '#455430',
-
-        fg_vtext_unnecessary = '#707070',
-        sp_deprecated        = '#ffc739',
-    },
-
-    diff            = {
-        add           = '#b8db87',
-        change        = '#7ca1f2',
-        delete        = '#e26a75',
-        ignore        = '#ffc739',
-        text          = '#545c7e',
-        add_gutter    = '#384C38',
-        change_gutter = '#374752',
-        delete_gutter = '#A64141', --656E76',
-    },
-}
+local c = require('morning.util').colors
 local default_groups = {
     custom = {
         Italic = { italic = true },
@@ -115,8 +35,8 @@ local default_groups = {
         LineNrAbove                = { link = 'LineNr' },
         LineNrBelow                = { link = 'LineNr' },
         WinSeparator               = { fg = c.fg_border },
-        StatusLine                 = { bg = c.bg_statusline, italic = false, bold = true, nocombine = true },
-        StatusLineNC               = { bg = c.bg_statusline, italic = false, bold = false, nocombine = true },
+        StatusLine                 = { bg = c.bg_statusline, bold = true, nocombine = true },
+        StatusLineNC               = { bg = c.bg_statusline, bold = false, nocombine = true },
         WinBar                     = { link = 'StatusLine' },
         WinBarNC                   = { link = 'StatusLineNC' },
         Title                      = { fg = c.fg_editor, bold = true },

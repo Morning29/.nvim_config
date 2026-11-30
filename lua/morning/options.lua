@@ -8,7 +8,7 @@ vim.opt.nu             = true
 vim.opt.mouse          = 'nvi'
 vim.opt.conceallevel   = 0
 vim.opt.cursorline     = true
-vim.opt.guicursor      = 'n-v-c-sm:block,i-ci-ve:ver25,r-cr-o:hor20'
+vim.opt.guicursor      = 'n-v-c-sm:block,i-ci-ve-t:ver25,r-cr-o:hor20'
 vim.opt.ignorecase     = true
 vim.opt.inccommand     = 'nosplit'
 vim.opt.tabstop        = 4
@@ -50,7 +50,6 @@ vim.opt.spellfile      = vim.fn.stdpath('config') .. '/spell/en.utf-8.add'
 vim.opt.nrformats      = {
     'bin',
     'hex',
-    'alpha',
 }
 vim.opt.sessionoptions = {
     'buffers',
@@ -86,39 +85,6 @@ vim.opt.formatoptions  = vim.opt.formatoptions + {
     q = true,  -- Allow formatting of comments with 'gq'
     l = true,  -- Don't format long lines in insert mode
 }
-
--- NOTE 18/11/26 HSU: Comments wrap (gw etc.) at `textwidth`, regardless of filetype.
--- TODO 18/11/26 HSU: Make this filetype dependent?
-vim.api.nvim_create_autocmd('FileType', {
-    group = vim.api.nvim_create_augroup('morning_ft_opts_group', { clear = true }),
-    pattern = '*',
-    --- @param _ vim.api.keyset.create_autocmd.callback_args
-    callback = function(_)
-        vim.opt_local.textwidth = 120
-        vim.opt_local.formatoptions:append('c')
-        vim.opt_local.formatoptions:remove('t') -- Keeps regular code from wrapping
-    end,
-})
-
--- NOTE 20/11/26 HSU: Wezterm tab title
-vim.api.nvim_create_autocmd('BufEnter', {
-    group = vim.api.nvim_create_augroup('morning_buf_opts_group', { clear = true }),
-    callback = vim.schedule_wrap(function()
-        require('morning.util').request_term_sequence(('\x1b]1;$$NVIM:%s\x1b\\'):format(vim.bo.filetype))
-
-        -- TODO 20/11/26 HSU: This is bugged with kitty multiple cursors protocol...
-        -- req_sequence('\x1b[>q', {
-        --     ui = ui,
-        --     callback = function(resp)
-        --         if resp:lower():find('wezterm') then
-        --             req_sequence(('\x1b]1;$$NVIM:%s\x1b\\'):format(vim.bo.filetype), { ui = ui })
-        --             return true
-        --         end
-        --     end,
-        -- })
-    end),
-})
-
 
 do
     --------------------------------------------------------------------------------------------------------------------------------------------------
@@ -248,3 +214,4 @@ do
         status = status,
     })
 end
+

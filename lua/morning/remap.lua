@@ -1,141 +1,181 @@
 vim.g.mapleader = ' '
 
-do --- @format disable
+do
     -- IJKL
-    vim.keymap.set('', 'i', 'k', { noremap = true, silent = true })
-    vim.keymap.set('', 'j', 'h', { noremap = true, silent = true })
-    vim.keymap.set('', 'k', 'j', { noremap = true, silent = true })
-    vim.keymap.set('', 'h', 'i', { noremap = true, silent = true })
+    vim.keymap.set({ 'n', 'x', 'o' }, 'i', 'k', { silent = true })
+    vim.keymap.set({ 'n', 'x', 'o' }, 'j', 'h', { silent = true })
+    vim.keymap.set({ 'n', 'x', 'o' }, 'k', 'j', { silent = true })
+    vim.keymap.set({ 'n', 'x', 'o' }, 'h', 'i', { silent = true })
 
-    -- <C-h> != backspace
-    vim.keymap.set({ 'n', 'i', 'v' }, '<C-h>', '<nop>', { desc = 'Clear <C-H> being backspace' })
+    vim.keymap.set({ 'n', 'i', 'v' }, '<C-h>', '<nop>', { desc = '<C-H> != backspace' })
 
     -- Escape from terminal mode
-    vim.keymap.set('t', '<esc>', '<C-\\><C-n>', { noremap = true, silent = true })
+    vim.keymap.set('t', '<esc>', '<C-\\><C-n>', { silent = true })
 
-    -- Clear search
-    vim.keymap.set({'i', 'n'}, '<esc>', '<cmd>noh<cr><esc>', { noremap = true, silent = true, desc = 'Clear search hl' })
+    vim.keymap.set({ 'i', 'n' }, '<esc>', require('morning.util').esc_map_rhs, { silent = true, desc = 'Clear search hl' })
 
     -- Put the good jump to mark on the easy-to-reach key and the useless one on the carpal-tunnel-syndrome-ass key
-    vim.keymap.set({ 'n' }, "'", '`', { noremap = true, silent = true })
-    vim.keymap.set({ 'n' }, '`', "'", { noremap = true, silent = true })
-
-    vim.keymap.set('n', '<C-n>', '<C-i>', { noremap = true, silent = true, desc = 'Jump list newer (was tag stack)' })
-    vim.keymap.set('n', '<C-t>', '<C-o>', { noremap = true, silent = true, desc = 'Jump list older (was tag stack)' })
-
-    vim.keymap.set('n', '<C-]>', 'g<C-]>', { noremap = true, silent = true, desc = 'Jump to tags without prompt' })
-
-    vim.keymap.set('n', '<leader><C-t>', ':b#<cr>', { noremap = true, silent = true, desc = 'Jump to prev buffer' })
+    vim.keymap.set({ 'n' }, "'", '`', { silent = true })
+    vim.keymap.set({ 'n' }, '`', "'", { silent = true })
 
     -- tpope plugins use 'h' in place of 'i':
     -- https://github.com/tpope/vim-fugitive/issues/1425#issuecomment-995106715
     vim.g.nremap = { i = 'h' }
     vim.g.xremap = { i = 'h' }
     vim.g.oremap = { i = 'h' }
-    -- NOTE 28/11/26 HSU: Configure terminal to send <F14> on <C-I>
-    vim.keymap.set('n', '<C-J>', '<C-W>h', { noremap = true, silent = true, desc = 'Move to window on the left'      })
-    vim.keymap.set('n', '<C-L>', '<C-W>l', { noremap = true, silent = true, desc = 'Move to window on the right'     })
-    vim.keymap.set('n', '<F14>', '<C-W>k', { noremap = true, silent = true, desc = 'Move to window above (F14->C-i)' })
-    vim.keymap.set('n', '<C-K>', '<C-W>j', { noremap = true, silent = true, desc = 'Move to window below'            })
-
-    vim.keymap.set('n', 'J', 'mzJ`z', { noremap = true, silent = true, desc = 'J, but stay' })
 
     vim.keymap.set('n', '<leader>0', '<C-w>=', { desc = 'Equalize window sizes' })
 
-    vim.keymap.set('n', '<F3>', '<cmd>cwindow<cr><cmd>crewind<cr>', { desc = 'Open quickfix/jump prev, close if no errs' })
-    vim.keymap.set('n', '<F4>', '<cmd>cwindow<cr><cmd>cnext<cr>',   { desc = 'Open quickfix/jump next, close if no errs' })
+    vim.keymap.set({ 'n', 'x' }, '<leader>a', '<Plug>(EasyAlign)')
+
+    --- @format disable
+    vim.keymap.set('n',         'J', 'mzJ`z', { silent = true, desc = 'J, but stay' })
+    vim.keymap.set('n', '<leader>J',     'J', { silent = true, desc = 'J, pure J'   })
+
+    vim.keymap.set('n', '<C-n>',         '<C-i>',   { silent = true, desc = 'Jump list newer (was tag stack)' })
+    vim.keymap.set('n', '<C-t>',         '<C-o>',   { silent = true, desc = 'Jump list older (was tag stack)' })
+    vim.keymap.set('n', '<C-]>',         'g<C-]>',  { silent = true, desc = 'Jump to tags without prompt'     })
+    vim.keymap.set('n', '<leader><C-t>', ':b#<cr>', { silent = true, desc = 'Jump to prev buffer'             })
+
+    -- NOTE 28/11/26 HSU: Configure terminal to send <F14> on <C-I>
+    vim.keymap.set('n', '<C-J>', '<C-W>h', { silent = true, desc = 'Move to window on the left'  })
+    vim.keymap.set('n', '<C-L>', '<C-W>l', { silent = true, desc = 'Move to window on the right' })
+    vim.keymap.set('n', '<F14>', '<C-W>k', { silent = true, desc = 'Move to window above'        })
+    vim.keymap.set('n', '<C-K>', '<C-W>j', { silent = true, desc = 'Move to window below'        })
+
+    vim.keymap.set('n', '<F3>', '<cmd>cwindow<cr><cmd>crewind<cr>', { desc = 'Quickfix Open+jump prev or close' })
+    vim.keymap.set('n', '<F4>', '<cmd>cwindow<cr><cmd>cnext<cr>',   { desc = 'Quickfix Open+jump next or close' })
 
     vim.keymap.set('n', '<leader>s', [[:%s/\V\<<C-r>=escape(expand("<cword>"),"\\")<CR>\>/<C-r>=escape(expand("<cword>"),"\/&")<CR>/gI<Left><Left><Left>]], { desc = 'Search/replace cword' })
-
-    vim.keymap.set({ 'n', 'x' }, '<leader>a', '<Plug>(EasyAlign)')
 end
 
 do
-    -------------------------
-    -- Increment/decrement --
-    -------------------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
+    -- Increment/decrement/toggle --------------------------------------------------------------------------------------------------------------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
+
+    -- NOTE 30/11/26 HSU: This is very stupid :)
+    local toggles = {
+        ['true'] = 'false',
+        ['True'] = 'False',
+        ['<']    = '>',
+        ['<=']   = '>=',
+        ['<<']   = '>>',
+        ['<-']   = '->',
+        ['+']    = '-',
+        ['!=']   = '==',
+    }
+    local ft_toggles = {
+        odin = {
+            ['in'] = 'not_in',
+            ['..<'] = '..=',
+        },
+        lua = {
+            ['~='] = '==',
+        },
+    }
+
+    for key, toggled_key in pairs(toggles) do
+        toggles[toggled_key] = key
+    end
+
+    for _, ft_togs in pairs(ft_toggles) do
+        for key, toggled_key in pairs(ft_togs) do
+            ft_togs[toggled_key] = key
+        end
+    end
 
     ---@param cmd string
-    local function toggle_bool(cmd)
-        local cword = vim.fn.expand('<cword>')
-        local escape_escaped = vim.api.nvim_replace_termcodes('<esc>', true, false, true)
-        if cword == 'true' then
-            vim.api.nvim_feedkeys('ciwfalse' .. escape_escaped, 'in', false)
-        elseif cword == 'false' then
-            vim.api.nvim_feedkeys('ciwtrue' .. escape_escaped, 'in', false)
-        elseif cword == 'True' then
-            vim.api.nvim_feedkeys('ciwFalse' .. escape_escaped, 'in', false)
-        elseif cword == 'False' then
-            vim.api.nvim_feedkeys('ciwTrue' .. escape_escaped, 'in', false)
+    local function toggle_cword(cmd)
+        -- TODO 30/11/26 HSU: <cword> is ASS. Vim strikes again. Vim? More like "Dim"!
+        -- local cword = vim.fn.expand('<cword>')
+        vim.cmd(':normal! viw:' .. vim.keycode('<cr>'))
+        local lmark, rmark = vim.api.nvim_buf_get_mark(0, '<'), vim.api.nvim_buf_get_mark(0, '>')
+        local start_row, start_col, end_row, end_col = lmark[1] - 1, lmark[2], rmark[1] - 1, rmark[2] + 1
+        local cword_array = vim.api.nvim_buf_get_text(0, start_row, start_col, end_row, end_col)
+        local cword
+        if cword_array and #cword_array > 0 then
+            cword = cword_array[1]
+        end
+
+        local toggled
+        local ft_togs = ft_toggles[vim.bo.filetype]
+        if ft_togs then
+            toggled = ft_togs[cword]
+        end
+        if not toggled then
+            toggled = toggles[cword]
+        end
+        if toggled then
+            vim.cmd(':normal! ciw' .. toggled)
         else
-            vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes(cmd, true, false, true), 'n', false)
+            vim.cmd(':normal! ' .. vim.keycode(cmd))
         end
     end
 
     -- TODO 28/11/26 HSU: Also if cword starts with #, treat is as if it started with 0x.
     vim.keymap.set({ 'n' }, '<C-A>',
-        function() toggle_bool('<C-A>') end,
-        { noremap = true, desc = 'Increment/toggle' }
+        function() toggle_cword('<C-A>') end,
+        { desc = 'Increment/toggle' }
     )
     vim.keymap.set({ 'n' }, '<C-X>',
-        function() toggle_bool('<C-X>') end,
-        { noremap = true, desc = 'Decrement/toggle' }
+        function() toggle_cword('<C-X>') end,
+        { desc = 'Decrement/toggle' }
     )
 end
 
 do
-    -----------------
-    -- Multicursor --
-    -----------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
+    -- Multicursor -----------------------------------------------------------------------------------------------------------------------------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
 
     if vim.fn.has('nvim-0.13') == 0 then
-        vim.keymap.set('n', 'Q', '<nop>', { noremap = true, silent = true })
+        vim.keymap.set('n', 'Q', '<nop>', { silent = true })
     else --- @format disable
         local clear_cursors_cmd = [[<Cmd>nohlsearch|diffupdate|call nvim_buf_clear_namespace(0,nvim_create_namespace("nvim.multicursor"),0,-1)|normal! <C-L><CR>]]
 
-        vim.keymap.set({ "n", "x" }, "<leader><C-Q>", clear_cursors_cmd, { noremap = true,  silent = true, desc = "Clear mcursors"                    })
-        vim.keymap.set({ "n", "x" }, "<C-Q>",         "Q",               { noremap = true,  silent = true, desc = "Place mcursor"                     })
-        vim.keymap.set({ "n",     }, "<leader>qq",    "zq",              { noremap = true,  silent = true, desc = "Place mcursor at motion"           })
-        vim.keymap.set({ "x",     }, "<leader>qq",    "zq",              { noremap = true,  silent = true, desc = "Place mcursor at motion"           })
-        vim.keymap.set({ "n", "x" }, "<leader>qr",    "gQ",              { noremap = false, silent = true, desc = "Restore prev mcursors"             })
-        vim.keymap.set({ "n", "x" }, "<leader><C-a>", "g<C-a>",          { noremap = true,  silent = true, desc = "Insert ascending nums at mcursors" })
+        vim.keymap.set({ 'n', 'x' }, '<leader><C-Q>', clear_cursors_cmd, { silent = true, desc = 'Clear mcursors'                    })
+        vim.keymap.set({ 'n', 'x' }, '<C-Q>',         'Q',               { silent = true, desc = 'Place mcursor'                     })
+        vim.keymap.set({ 'n', 'x' }, '<leader>qq',    'zq',              { silent = true, desc = 'Place mcursor at motion'           })
+        vim.keymap.set({ 'n', 'x' }, '<leader>qr',    'gQ',              { silent = true, desc = 'Restore prev mcursors'             })
+        vim.keymap.set({ 'n', 'x' }, '<leader><C-a>', 'g<C-a>',          { silent = true, desc = 'Insert ascending nums at mcursors' })
     end
 end
 
 do --- @format disable
-    -----------------
-    -- Up and Down --
-    -----------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
+    -- Up and Down -----------------------------------------------------------------------------------------------------------------------------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
 
-    local ins_move_up = "<esc><cmd>m .-2<cr>==gi"
+    local ins_move_up = '<esc>:m .-2<cr>==gi'
 
-    vim.keymap.set("n", "<M-i>", "<cmd>m .-2<cr>==",        { desc = "Move line up"   })
-    vim.keymap.set("n", "<M-k>", "<cmd>m .+1<cr>==",        { desc = "Move line down" })
+    vim.keymap.set('n', '<M-i>', ':m .-2<cr>==',        { silent = true, desc = 'Move line up'   })
+    vim.keymap.set('n', '<M-k>', ':m .+1<cr>==',        { silent = true, desc = 'Move line down' })
 
-    vim.keymap.set("i", "<M-i>", ins_move_up,               { desc = "Move line up"   })
-    vim.keymap.set("i", "<M-k>", "<esc><cmd>m .+1<cr>==gi", { desc = "Move line down" })
+    vim.keymap.set('i', '<M-i>', ins_move_up,           { silent = true, desc = 'Move line up'   })
+    vim.keymap.set('i', '<M-k>', '<esc>:m .+1<cr>==gi', { silent = true, desc = 'Move line down' })
 
-    vim.keymap.set("v", "<M-k>", ":m '>+1<cr>gv=gv",        { desc = "Move line down" })
-    vim.keymap.set("v", "<M-i>", ":m '<-2<cr>gv=gv",        { desc = "Move line up"   })
+    vim.keymap.set('x', '<M-i>', ":m '<-2<cr>gv=gv",    { silent = true, desc = 'Move line up'   })
+    vim.keymap.set('x', '<M-k>', ":m '>+1<cr>gv=gv",    { silent = true, desc = 'Move line down' })
 
-    local fo_rem = function(fo, cmd) return "<cmd>set formatoptions-=" .. fo .. "<cr>" .. cmd end
-    local fo_add = function(fo, cmd) return "<cmd>set formatoptions+=" .. fo .. "<cr>" .. cmd .. fo_rem(fo, "") end
+    local fo_rem = function(fo, cmd) return '<cmd>set formatoptions-=' .. fo .. '<cr>' .. cmd end
+    local fo_add = function(fo, cmd) return '<cmd>set formatoptions+=' .. fo .. '<cr>' .. cmd .. fo_rem(fo, '') end
 
     -- NOTE: Configure terminal to send <F15> on <C-CR>, <C-F15> on <C-S-CR>, and <F17> on <C-S-o>.
-    vim.keymap.set("n", "o",       fo_rem("o", "o"),                 { noremap = true, silent = true, desc = "Enter insert below (no cmt char)"               })
-    vim.keymap.set("n", "O",       fo_rem("o", "O"),                 { noremap = true, silent = true, desc = "Enter insert above (no cmt char)"               })
-    vim.keymap.set("n", "<C-o>",   fo_add("o", "o"),                 { noremap = true, silent = true, desc = "Enter insert below (with cmt char)"             })
-    vim.keymap.set("n", "<F17>",   fo_add("o", "O"),                 { noremap = true, silent = true, desc = "Enter insert above (with cmt char, F17->C-S-o)" })
-    vim.keymap.set("i", "<CR>",    fo_rem("r", "<CR>"),              { noremap = true, silent = true, desc = "Insert below (no cmt char)"                     })
-    vim.keymap.set("i", "<S-CR>",  fo_rem("r", "<CR>"..ins_move_up), { noremap = true, silent = true, desc = "Insert above (with cmt char)"                   })
-    vim.keymap.set("i", "<F15>",   fo_add("r", "<CR>"),              { noremap = true, silent = true, desc = "Insert below (no cmt char, F15->C-CR)"          })
-    vim.keymap.set("i", "<C-F15>", fo_add("r", "<CR>"..ins_move_up), { noremap = true, silent = true, desc = "Insert above (with cmt char, C-F15->C-S-CR)"    })
+    vim.keymap.set('n', 'o',       fo_rem('o', 'o'),                 { silent = true, desc = 'Insert below (no cmt char)'   })
+    vim.keymap.set('n', 'O',       fo_rem('o', 'O'),                 { silent = true, desc = 'Insert above (no cmt char)'   })
+    vim.keymap.set('n', '<C-o>',   fo_add('o', 'o'),                 { silent = true, desc = 'Insert below (with cmt char)' })
+    vim.keymap.set('n', '<F17>',   fo_add('o', 'O'),                 { silent = true, desc = 'Insert above (with cmt char)' })
+    vim.keymap.set('i', '<CR>',    fo_rem('r', '<CR>'),              { silent = true, desc = 'Insert below (no cmt char)'   })
+    vim.keymap.set('i', '<S-CR>',  fo_rem('r', '<CR>'..ins_move_up), { silent = true, desc = 'Insert above (with cmt char)' })
+    vim.keymap.set('i', '<F15>',   fo_add('r', '<CR>'),              { silent = true, desc = 'Insert below (no cmt char)'   })
+    vim.keymap.set('i', '<C-F15>', fo_add('r', '<CR>'..ins_move_up), { silent = true, desc = 'Insert above (with cmt char)' })
 end
 
 do
-    ----------------------------
-    -- Inner node text object --
-    ----------------------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
+    -- Inner node text object -----------------------------------------------------------------------------------------------------------------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
 
     vim.keymap.set({ 'x', 'o' }, 'in', '<nop>')
     vim.keymap.del({ 'x', 'o' }, 'in')
@@ -152,37 +192,68 @@ do
 end
 
 do --- @format disable
-    ---------------
-    -- Registers --
-    ---------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
+    -- Registers -------------------------------------------------------------------------------------------------------------------------------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
 
-    vim.keymap.set({ 'n', 'i', 'x' }, '<M-y>', '"*y', { noremap = true, silent = true, desc = 'Yank to system clipboard'    })
-    vim.keymap.set({ 'n', 'i', 'x' }, '<M-p>', '"*p', { noremap = true, silent = true, desc = 'Paste from system clipboard' })
+    vim.keymap.set({ 'n', 'i', 'x' }, '<M-p>', '"*p', { silent = true, desc = 'Paste from system clipboard' })
+    vim.keymap.set({ 'n', 'i', 'x' }, '<M-y>', '"*y', { silent = true, desc = 'Paste from system clipboard' })
 
-    vim.keymap.set({ 'n', 'v' },  'd',  '"_d', { noremap = true, silent = true, desc = 'Delete to black hole'        })
-    vim.keymap.set({ 'n', 'v' },  'D',  '"_D', { noremap = true, silent = true, desc = 'Delete to EOL to black hole' })
-    vim.keymap.set({ 'n',     }, 'dd', '"_dd', { noremap = true, silent = true, desc = 'Delete line to black hole'   })
-
-    vim.keymap.set({ 'n', 'v' },  'c',  '"_c', { noremap = true, silent = true, desc = 'Change to black hole'        })
-    vim.keymap.set({ 'n', 'v' },  'C',  '"_C', { noremap = true, silent = true, desc = 'Change to EOL to black hole' })
-    vim.keymap.set({ 'n',     }, 'cc', '"_cc', { noremap = true, silent = true, desc = 'Change line to black hole'   })
-
-    vim.keymap.set({ 'n',     }, 's', '"_s',   { noremap = true, silent = true, desc = 'Substitute to black hole'    })
-    vim.keymap.set({ 'n',     }, 'S', '"_S',   { noremap = true, silent = true, desc = 'Change line to black hole'   })
-
-    vim.keymap.set({ 'x',     }, 'p', '"_dP',  { silent = true, desc = 'Replace visual paste (to black hole)' })
-
-    vim.keymap.set({ 'n', 'v' },  'x',  '"+d', { silent = true, desc = 'Cut'        })
-    vim.keymap.set({ 'n', 'v' },  'X',  '"+D', { silent = true, desc = 'Cut to EOL' })
-    vim.keymap.set({ 'n',     }, 'xx', '"+dd', { silent = true, desc = 'Cut line'   })
-
-    -- TODO 28/11/26 HSU: gp/gP puts the replaced test in the wrong register.
+    vim.keymap.set({ 'n', 'x' }, 'x',  '"0d',  { silent = true, desc = 'Cut'        })
+    vim.keymap.set({ 'n', 'x' }, 'X',  '"0D',  { silent = true, desc = 'Cut to EOL' })
+    vim.keymap.set({ 'n',     }, 'xx', '"0dd', { silent = true, desc = 'Cut line'   })
 end
 
 do
-    ---------------
-    -- Repeating --
-    ---------------
+    local regs_group = vim.api.nvim_create_augroup('morning_regs_group', { clear = true })
+    vim.api.nvim_create_autocmd('TextPutPre', {
+        group = regs_group,
+        pattern = '*',
+        callback = function()
+            local ev = vim.v.event
+            if ev.regname == '' then
+                vim.fn.setreg('"', vim.fn.getreg('0'))
+            end
+        end,
+    })
+
+    vim.keymap.set('n', '<leader>pp', function()
+        local obj = vim.system({ 'copyq', 'tab', 'neovim', 'read', '0' }, { text = true }):wait()
+        if obj.code == 0 and obj.stdout ~= '' then
+            vim.api.nvim_put(vim.split(obj.stdout, '\n'), 'c', true, true)
+        end
+    end, { desc = 'Paste from CopyQ neovim tab' })
+
+    vim.api.nvim_create_autocmd('TextYankPost', {
+        group = regs_group,
+        pattern = '*',
+        callback = function()
+            local ev = vim.v.event
+
+            if vim.v.event.operator ~= 'y' or not ev.regcontents then
+                return
+            end
+            local text
+            if type(ev.regcontents) == 'string' then
+                text = ev.regcontents --[[@as string]]
+            elseif type(ev.regcontents) == 'table' then
+                text = table.concat(vim.v.event.regcontents --[[@as string[] ]], '\n')
+            end
+
+            if text == '' then
+                return
+            end
+
+            vim.system({ 'copyq', 'tab', 'neovim', 'add', '--', text })
+        end,
+    })
+end
+
+
+do
+    --------------------------------------------------------------------------------------------------------------------------------------------------
+    -- Repeating -------------------------------------------------------------------------------------------------------------------------------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
 
     local last ---@type vim.event.cmdatom.data?
     vim.api.nvim_create_autocmd('CmdAtom', {
@@ -211,15 +282,15 @@ do
 end
 
 do
-    -------------------
-    -- Convert cases --
-    -------------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
+    -- Convert cases ---------------------------------------------------------------------------------------------------------------------------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
 
     ---@param case morning.util.Case
     ---@param delim morning.util.Delim
     ---@return string
     local function conv_str(case, delim)
-        return "mzviw:<cr>:lua require('morning.util').convert_case_action(vim.fn.expand('<cword>')," .. case .. ',' .. delim .. ')<cr>`z:<cr>'
+        return 'mzviw:<cr>:lua require("morning.util").convert_case_action(vim.fn.expand("<cword>"),' .. case .. ',' .. delim .. ')<cr>`z:<cr>'
     end
 
     local delim = require('morning.util').delim
@@ -238,9 +309,9 @@ do
 end
 
 do
-    --------------
-    -- Building --
-    --------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
+    -- Building --------------------------------------------------------------------------------------------------------------------------------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
 
     vim.keymap.set('n', '<leader>mm', '<cmd>make<cr>')
     -- TODO 07/05/26 HSU: Make these local to vk_odin/projects containing such files.
@@ -259,9 +330,9 @@ do
 end
 
 do
-    -----------------------
-    -- Comment-yank-dupe --
-    -----------------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
+    -- Comment-yank-dupe -----------------------------------------------------------------------------------------------------------------------------
+    --------------------------------------------------------------------------------------------------------------------------------------------------
 
     local hl_yank_ms = 500
     vim.api.nvim_create_autocmd('TextYankPost', {
@@ -278,6 +349,7 @@ do
     ---@param duplicate boolean
     ---@param above boolean
     local cmt_yank_dupe = function(yank, duplicate, above)
+        -- local cmt_yank_dupe = function(yank, duplicate, above)
         ---@param mode string?
         ---|"'line'"
         ---|"'char'"
@@ -328,7 +400,6 @@ do
 
         return _G.cmt_yank_dupe_operator()
     end
-
 
     --- @format disable
     vim.keymap.set({ 'n', 'x' }, 'gyc', function() return cmt_yank_dupe(true,  false, false) end, { expr = true, desc = 'Yank lines and then comment them out'       })

@@ -18,5 +18,5 @@ require('nvim-surround').setup({
 -- abcd {<-
 -- }
 vim.keymap.set('i', '<F16>', '<Plug>(nvim-surround-insert-line)', {
-    desc = 'Add a surrounding pair around the cursor, on new lines (insert mode)',
+    desc = 'Add surround on new lines',
 })

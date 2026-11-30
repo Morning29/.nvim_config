@@ -170,7 +170,7 @@ do
     vim.lsp.config('lua_ls', {
         settings = {
             Lua = {
-                -- WARNING 18/11/26 HSU: These can be overriden by project .editorconfig.
+                -- WARNING 18/11/26 HSU: These can be overridden by project .editorconfig.
                 format = {
                     defaultConfig = require('morning.lang_lua').get_lua_ls_options(),
                 },

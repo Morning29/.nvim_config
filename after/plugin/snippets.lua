@@ -24,56 +24,50 @@ do
 
     local snippets_group = vim.api.nvim_create_augroup('morning_snippets', { clear = true })
 
-    -- NOTE 21/11/26 HSU: When inserting snippets, especially ones with lots of nodes, entering normal mode will now
+    -- NOTE 21/11/26 HSU: When inserting snippets, especially ones with lots of nodes, pressing escape twice will now
     -- grant you pardon, instead of having to Serve Your Time by spamming the jump key.
     vim.api.nvim_create_autocmd('ModeChanged', {
         group = snippets_group,
         desc = 'Press Escape to Escape out of Snippet Prison.',
-        pattern = '*[si]:[n]*',
+        pattern = '[si]:n',
         ---@param args vim.api.keyset.create_autocmd.callback_args
         callback = function(args)
             if luasnip.session.current_nodes[args.buf] and not luasnip.session.jump_active then
-                luasnip.unlink_current()
+                vim.keymap.set('n', '<esc>', function()
+                    vim.keymap.set('n', '<esc>', require('morning.util').esc_map_rhs, { silent = true, desc = 'Clear search hl' })
+                    luasnip.unlink_current()
+                end, { silent = true })
+
+                vim.api.nvim_create_autocmd('ModeChanged', {
+                    once = true,
+                    callback = function()
+                        vim.keymap.set('n', '<esc>', require('morning.util').esc_map_rhs, { silent = true, desc = 'Clear search hl' })
+                    end,
+                })
             end
         end,
     })
 
-    -- NOTE 21/11/26 HSU: `vim.opt.guicursor` treats select and visual modes the same. These autocmds make them appear
+    -- NOTE 21/11/26 HSU: `vim.opt.guicursor` treats select and visual modes the same. This autocmd makes them appear
     -- different. The only common use I have for select mode is for snippets, so I also change the appearance of the
     -- Visual hl group to make stuff clear during snippet insertion.
-    local visual_bg = vim.api.nvim_get_hl(0, { name = 'Visual' }).bg
-    local editor_fg = vim.api.nvim_get_hl(0, { name = 'SpecialKey' }).fg
-    vim.api.nvim_create_autocmd('ColorScheme', {
-        group = snippets_group,
-        ---@param _ vim.api.keyset.create_autocmd.callback_args
-        callback = function(_)
-            -- NOTE 20/11/26 HSU: This will turn into a BIG MESS if I start changing visual/specialkey highlights from
-            -- elsewhere.
-            visual_bg = vim.api.nvim_get_hl(0, { name = 'Visual' }).bg
-            editor_fg = vim.api.nvim_get_hl(0, { name = 'SpecialKey' }).fg
-        end,
-    })
+    local colors = require('morning.util').colors
     vim.api.nvim_create_autocmd('ModeChanged', {
-        desc = 'Change visual mode (which select mode uses) cursor shape and appearance when entering select mode.',
+        desc = 'Change visual mode (which select mode uses) cursor shape and appearance when entering/leaving select mode.',
         group = snippets_group,
-        pattern = '*:s*',
-        ---@param _ vim.api.keyset.create_autocmd.callback_args
-        callback = function(_)
-            vim.opt.guicursor = 'n-c-sm:block,i-ci:ver25,r-cr-o:hor20,v-ve:hor20-blinkon200-blinkoff200'
-            vim.api.nvim_set_hl(0, 'Visual', { fg = editor_fg, bg = 'none', update = true })
-        end,
-    })
-    vim.api.nvim_create_autocmd('ModeChanged', {
-        desc = 'Revert visual mode (which select mode uses) cursor shape and appearance when leaving select mode.',
-        group = snippets_group,
-        pattern = '*s:*',
-        ---@param _ vim.api.keyset.create_autocmd.callback_args
-        callback = function(_)
-            vim.opt.guicursor = 'n-v-c-sm:block,i-ci-ve:ver25,r-cr-o:hor20'
-            vim.api.nvim_set_hl(0, 'Visual', { fg = 'none', bg = visual_bg, update = true })
+        callback = function()
+            local ev = vim.v.event --[[@as {old_mode:string, new_mode:string}]]
+            if ev.old_mode:find('.*[sS]$') then
+                vim.opt.guicursor = 'n-v-c-sm:block,i-ci-ve:ver25,r-cr-o:hor20'
+                vim.api.nvim_set_hl(0, 'Visual', { fg = 'none', bg = colors.bg_visual, update = true })
+            elseif ev.new_mode:find('.*[sS]$') then
+                vim.opt.guicursor = 'n-c-sm:block,i-ci:ver25,r-cr-o:hor20,v-ve:hor20-blinkon200-blinkoff200'
+                vim.api.nvim_set_hl(0, 'Visual', { fg = colors.fg_editor, bg = 'none', update = true })
+            end
         end,
     })
 end
+
 
 local all_snips = {}
 
@@ -154,7 +148,7 @@ end
 
 do
     --------------------------------------------------------------------------------------------------------------------------------------------------
-    -- Section commetns (Like this one) --------------------------------------------------------------------------------------------------------------
+    -- Section comments (Like this one) --------------------------------------------------------------------------------------------------------------
     --------------------------------------------------------------------------------------------------------------------------------------------------
 
     -- TODO 18/11/26 HSU: This doesn't handle/breaks when inserting newlines while typing section comments. That's

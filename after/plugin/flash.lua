@@ -35,7 +35,7 @@ vim.keymap.set({ 'n', 'x', 'o' }, '<F5>', function()
             ['['] = 'prev',
         },
     })
-end, { desc = 'Flash treesitter incremental select' })
+end, { desc = 'Flash TS incremental select' })
 
 
 vim.keymap.set('n', '<leader>,s', function()
